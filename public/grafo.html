@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sala multiplayer · Grafo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css">
+</head>
+<body>
+<p style="margin:10px 16px;color:var(--mut);font-size:.9rem">Quem conversa com quem. A linha engrossa conforme a conversa cresce e acende quando passa uma mensagem. Clique num participante para abrir a conversa dele.</p>
+<main class="grafo-wrap">
+  <div class="palco" id="palco"><svg id="svg" role="img" aria-label="grafo de conversas"></svg>
+    <div class="legenda" id="legenda"></div></div>
+  <aside class="recente"><h3>Agora</h3><div id="recente"></div></aside>
+</main>
+<script type="module">
+import { S, iniciar, nav, icone, esc, hora, part, ROTULO } from '/comum.js';
+import { criarGrafo } from '/grafo-vivo.js';
+const grafo = criarGrafo(document.getElementById('svg'));
+
+await iniciar((tipo, d) => { if (tipo === 'evento') { grafo.desenhar(); grafo.pulso(d); recente(); } if (tipo === 'participante' || tipo === 'ativos') grafo.desenhar(); });
+nav('grafo');
+document.getElementById('legenda').innerHTML = ['pessoa', 'cliente', 'agente', 'ferramenta', 'sistema'].map((c) => `<span class="t-${c}">${icone(c)}<span style="color:var(--mut)">${ROTULO[c]}</span></span>`).join('');
+
+function recente() {
+  document.getElementById('recente').innerHTML = S.estado.eventos.slice(-12).reverse().map((e) =>
+    `<div class="rl"><div class="c">${hora(e.hora)} · ${esc(part(e.de).nome)} → ${esc(part(e.para).nome)}</div>${esc(e.texto.slice(0, 140))}</div>`).join('') || 'Nada ainda.';
+}
+
+grafo.desenhar(); recente();
+</script>
+</body>
+</html>
