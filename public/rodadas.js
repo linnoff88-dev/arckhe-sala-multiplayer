@@ -1,6 +1,6 @@
-// Agrupa os eventos da sala em rodadas (uma por mensagem de pessoa) e monta a faixa de resolução.
+// Agrupa os eventos da sala em rodadas (uma por mensagem de pessoa) e monta a faixa de resoluçêo.
 // Sem DOM: roda no navegador (Fluxo visual, tópicos) e nos testes do Node.
-// Eventos da v0.5 em diante têm `rodada` e `pai`; os antigos são agrupados pela hora (aprox: true).
+// Eventos da v0.5 em diante têm `rodada` e `pai`; os antigos sêo agrupados pela hora (aprox: true).
 
 const ATIVIDADE = new Set(['resposta', 'ferramenta', 'resultado', 'rascunho', 'proposta', 'sistema']);
 const COM_APROVACAO = new Set(['proposta', 'rascunho', 'pedido']);
@@ -81,7 +81,7 @@ export function resolucao(r, estado) {
     agentes: [...new Set(respostas.map((e) => e.de))],
     propostas,
     decidido: propostas.filter((p) => p.estado === 'aprovada' || p.estado === 'recusada').map((p) => `#${p.id} ${p.estado}${p.hora ? ` às ${hhmm(p.hora)}` : ''}: ${p.texto}`),
-    pendentes: propostas.filter((p) => p.estado === 'pendente').map((p) => `#${p.id} esperando decisão: ${p.texto}`),
+    pendentes: propostas.filter((p) => p.estado === 'pendente').map((p) => `#${p.id} esperando decisêo: ${p.texto}`),
     tetos: r.eventos.filter((e) => e.tipo === 'sistema' && /^Teto/.test(e.texto)).map((e) => e.texto),
     falhas: r.eventos.filter((e) => e.tipo === 'sistema' && /falhou/.test(e.texto)).map((e) => curto(e.texto, 160)),
   };

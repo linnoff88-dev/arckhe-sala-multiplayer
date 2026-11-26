@@ -12,7 +12,7 @@
   <div class="kpi"><div class="r">Mensagens na última hora</div><div class="v" id="k-msgs">0</div><div class="s">pessoas, agentes e ferramentas</div></div>
   <div class="kpi"><div class="r">Agentes trabalhando</div><div class="v" id="k-ativos">0</div><div class="s" id="k-ativos-n">nenhum agora</div></div>
 </section>
-<section class="aprov" id="aprov"><h3>Esperando aprovação humana</h3><div id="aprov-lista"></div></section>
+<section class="aprov" id="aprov"><h3>Esperando aprovaçêo humana</h3><div id="aprov-lista"></div></section>
 <main class="sala">
   <div class="abas-movel" role="group" aria-label="ver">
     <button class="tab on" data-aba="conversa">Conversa</button>
@@ -93,19 +93,19 @@ $('comp').onsubmit = async (e) => {
 };
 
 function contagem(id) { return S.estado.eventos.filter((e) => e.de === id || e.para === id).length; }
-// Prestação de contas do agente: respostas hoje e tempo médio por resposta.
+// Prestaçêo de contas do agente: respostas hoje e tempo médio por resposta.
 function contas(id) {
   const c = S.estado.contas[id];
   return c ? ` · ${c.hoje} hoje · ${String(c.mediaS).replace('.', ',')}s/resposta` : '';
 }
-const NIVEL_TXT = { super: 'super (o mais forte)', topo: 'topo', executor: 'executor (padrão)', menor: 'menor (rápido)' };
-function modeloDe(motor, nivel) { return S.estado.niveis?.[nivel]?.[motor]?.modelo || 'padrão do CLI'; }
-function esforcoDe(motor, nivel) { return S.estado.niveis?.[nivel]?.[motor]?.esforco || 'padrão'; }
+const NIVEL_TXT = { super: 'super (o mais forte)', topo: 'topo', executor: 'executor (padrêo)', menor: 'menor (rápido)' };
+function modeloDe(motor, nivel) { return S.estado.niveis?.[nivel]?.[motor]?.modelo || 'padrêo do CLI'; }
+function esforcoDe(motor, nivel) { return S.estado.niveis?.[nivel]?.[motor]?.esforco || 'padrêo'; }
 function infoAgente(id) {
   const g = S.estado.agentes?.find((x) => x.id === id);
   return g ? ` · ${modeloDe(g.motor, g.nivel)}${g.esforco ? ' ' + g.esforco : ''}` : '';
 }
-// Dono logado pelo INEMA.PRO não digita senha; os outros veem que só o dono decide.
+// Dono logado pelo INEMA.PRO nêo digita senha; os outros veem que só o dono decide.
 function senhaDono() {
   if (S.estado.eu?.dono) return '';
   if (S.estado.eu) return '<div class="senha">Só o dono decide.</div>';
@@ -113,7 +113,7 @@ function senhaDono() {
 }
 function cartaoConfig(a) {
   return `<div class="ap" data-id="${a.id}">
-    <div class="q">#${a.id} · ${esc(part(a.de).nome)} propõe ${a.tipo === 'grupo' ? 'um grupo de agentes' : 'mudar a configuração'} · pedido de ${esc(part(a.para).nome)} · ${hora(a.hora)}</div>
+    <div class="q">#${a.id} · ${esc(part(a.de).nome)} propõe ${a.tipo === 'grupo' ? 'um grupo de agentes' : 'mudar a configuraçêo'} · pedido de ${esc(part(a.para).nome)} · ${hora(a.hora)}</div>
     <div class="prop">${esc(a.texto)}</div>
     ${senhaDono()}
     <div class="acoes"><button class="btn pri" data-a="aprovar">${a.tipo === 'grupo' ? 'Aprovar grupo' : 'Aprovar mudança'}</button><button class="btn" data-a="recusar">Recusar</button></div>
@@ -122,7 +122,7 @@ function cartaoConfig(a) {
 function cartaoConvite(a) {
   return `<div class="ap" data-id="${a.id}">
     <div class="q">#${a.id} · pedido de entrada ${a.dados?.email ? 'pela web (INEMA.PRO)' : 'pelo Telegram'} · ${hora(a.hora)}</div>
-    <div class="prop">${esc(a.texto)}<div><span class="r">Como convidado</span> conversa e chama os agentes; não aprova nada nem muda a configuração. Teto de ${S.estado.config?.teto_convidado ?? 30} respostas por dia.</div></div>
+    <div class="prop">${esc(a.texto)}<div><span class="r">Como convidado</span> conversa e chama os agentes; nêo aprova nada nem muda a configuraçêo. Teto de ${S.estado.config?.teto_convidado ?? 30} respostas por dia.</div></div>
     ${senhaDono()}
     <div class="acoes"><button class="btn pri" data-a="aprovar">Aceitar convidado</button><button class="btn" data-a="recusar">Recusar</button></div>
   </div>`;
@@ -158,7 +158,7 @@ function render() {
   $('k-hoje').textContent = e.stats.chamadasHoje;
   $('k-teto').textContent = `teto diário: ${e.perfil.teto_diario}`;
   $('dica').textContent = `Agentes: ${e.participantes.filter((p) => p.tipo === 'agente').map((p) => '@' + p.id).join(', ')} · até ${e.config?.teto_rodada ?? 12} respostas de agentes por mensagem · @todos chama todos${(e.grupos || []).length ? ' · grupos: ' + e.grupos.map((g) => '@' + g.id).join(', ') : ''} · peça "cria um agente que..." ou "cria o grupo @x com..."`;
-  // aprovações (não redesenha um rascunho que está sendo editado)
+  // aprovações (nêo redesenha um rascunho que está sendo editado)
   const lista = $('aprov-lista');
   const emEdicao = lista.contains(document.activeElement);
   if (!emEdicao) {
@@ -203,13 +203,13 @@ function render() {
   const evs = e.eventos.filter((x) => (conversa === 'todas' || x.conversa === conversa) && (!sel || x.de === sel || x.para === sel) && (!rodTop || rodTop.has(x.rodada))).slice(-250);
   box.innerHTML = evs.map((x) => {
     const de = part(x.de), para = part(x.para), c = classe(de);
-    const selo = { ferramenta: 'usa ferramenta', resultado: 'resultado', rascunho: `rascunho · aguarda aprovação #${x.meta?.aprovacao ?? ''}`, proposta: `proposta de agente · aprovação #${x.meta?.aprovacao ?? ''}`, aprovacao: 'aprovação', sistema: 'aviso', topico: 'tópico', pedido: `pedido de entrada · #${x.meta?.aprovacao ?? ''}` }[x.tipo];
+    const selo = { ferramenta: 'usa ferramenta', resultado: 'resultado', rascunho: `rascunho · aguarda aprovaçêo #${x.meta?.aprovacao ?? ''}`, proposta: `proposta de agente · aprovaçêo #${x.meta?.aprovacao ?? ''}`, aprovacao: 'aprovaçêo', sistema: 'aviso', topico: 'tópico', pedido: `pedido de entrada · #${x.meta?.aprovacao ?? ''}` }[x.tipo];
     const eco = x.meta?.eco;
     const av = esc(de.icone || AVATAR[c] || '💬');
     return `<div class="m ${x.tipo} k-${c} ${x.de === eu ? 'meu' : ''} ${eco ? 'eco' : ''}">
       <span class="av" aria-hidden="true">${av}</span><div class="corpo">
       <div class="c"><b>${esc(de.nome)}</b>${x.de === eu ? ' <span class="tg">você</span>' : ''}${x.para && x.para !== 'sala' ? ` → ${esc(para.nome)}` : ''} · ${hora(x.hora)}
-      ${selo ? `<span class="tg">${selo}</span>` : ''}${eco ? '<span class="tg" title="resposta que só confirma: não chamou ninguém">só confirma</span>' : ''}${conversa === 'todas' && x.conversa !== 'painel' ? `<span class="tg">${esc(nomeConversa(x.conversa))}</span>` : ''}</div>
+      ${selo ? `<span class="tg">${selo}</span>` : ''}${eco ? '<span class="tg" title="resposta que só confirma: nêo chamou ninguém">só confirma</span>' : ''}${conversa === 'todas' && x.conversa !== 'painel' ? `<span class="tg">${esc(nomeConversa(x.conversa))}</span>` : ''}</div>
       <div class="x">${esc(x.texto)}</div>${x.meta?.ms && x.tipo !== 'rascunho' ? `<div class="tempo">${Math.round(x.meta.ms / 100) / 10}s</div>` : ''}</div></div>`;
   }).join('') || '<div class="pa">Sem mensagens ainda. Escreva abaixo ou mande algo para o bot no Telegram.</div>';
   if (noFim) box.scrollTop = box.scrollHeight;
@@ -237,7 +237,7 @@ function abrirIcones(id, botao) {
   caixa.className = 'pick-ico'; caixa.setAttribute('role', 'dialog'); caixa.setAttribute('aria-label', `Ícone de ${p.nome}`);
   caixa.innerHTML = `<div class="q">Ícone de ${esc(p.nome)}</div>
     <div class="grade">${OPCOES_ICONE.map((ic) => `<button type="button" data-ic="${ic}" ${ic === p.icone ? 'class="on"' : ''} ${usados.has(ic) ? `title="usado por ${esc(usados.get(ic))}"` : ''}>${ic}</button>`).join('')}</div>
-    <div class="linha"><input id="icLivre" maxlength="8" placeholder="ou cole um emoji" aria-label="Outro emoji"><button type="button" class="btn" data-ic-livre>Usar</button><button type="button" class="btn" data-ic="">Padrão</button><button type="button" class="btn" data-fecha>Fechar</button></div>
+    <div class="linha"><input id="icLivre" maxlength="8" placeholder="ou cole um emoji" aria-label="Outro emoji"><button type="button" class="btn" data-ic-livre>Usar</button><button type="button" class="btn" data-ic="">Padrêo</button><button type="button" class="btn" data-fecha>Fechar</button></div>
     <div class="erro" aria-live="polite"></div>`;
   document.body.append(caixa);
   const r = botao.getBoundingClientRect();
@@ -303,14 +303,14 @@ function topicos() {
     verAba('conversa');
     render();
   });
-  // Cartão de resumo do tópico aberto.
+  // Cartêo de resumo do tópico aberto.
   const t = selTop && (e.topicos || []).find((x) => x.id === selTop);
   const box = $('resumo');
   box.hidden = !t;
   if (!t) return;
   const est = estadoDe(t, rs), so = somar(t, rs);
   const lista2 = (itens, vazio) => itens.length ? `<ul>${itens.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>` : `<p class="mut">${vazio}</p>`;
-  const resumo = t.resumo || (e.agente_topicos ? 'Agrupado pela sala (o @topicos não resumiu esta parte).' : 'Sem resumo escrito: aprove o agente @topicos para ter resumo, decisões e pendências escritas.');
+  const resumo = t.resumo || (e.agente_topicos ? 'Agrupado pela sala (o @topicos nêo resumiu esta parte).' : 'Sem resumo escrito: aprove o agente @topicos para ter resumo, decisões e pendências escritas.');
   box.innerHTML = `<details open><summary><b>${esc(t.titulo)}</b> <span class="tg ${est === 'em debate' ? 'destaque' : est === 'decidido' ? 'ok' : ''}">${ESTADO_TXT[est] || est}</span></summary>
     <div class="rt-grade">
       <div><h4>Resumo</h4><p>${esc(resumo)}</p></div>

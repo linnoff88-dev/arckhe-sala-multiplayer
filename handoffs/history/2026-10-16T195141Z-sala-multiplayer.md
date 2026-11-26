@@ -10,14 +10,14 @@ Fazer o Claude voltar a responder na sala da VPS. Está pronto quando `claude -p
 - [confirmed] Erro do Nei às 14:07 UTC: "Claude falhou: unrecognized_model claude-opus-5-5". O CLI da VPS estava na 2.1.259 (aqui está na 2.1.302).
 - [confirmed] O claude da VPS foi atualizado para a 2.1.301 com npm -g. O postinstall foi pulado (aviso allow-scripts), mas `--version` responde.
 - [confirmed] O login OAuth do claude na VPS morreu: credentials com expiresAt 0, gravado às 14:07, e `claude auth status` dá loggedIn false.
-- [confirmed] A Tiza entrou como convidada web (aprovação #5). O agente @topicos foi aprovado (#4).
+- [confirmed] A Tiza entrou como convidada web (aprovaçêo #5). O agente @topicos foi aprovado (#4).
 - [confirmed] A linha da falha foi para o FALHAS.md (commit c14dfc8, enviado).
 
-## Proposto / tentado, não confirmado
+## Proposto / tentado, nêo confirmado
 - [?] Saber se o postinstall pulado afeta alguma coisa. Conferir depois do login.
 
 ## Decisões e restrições
-- No servidor, preferir o `claude setup-token` (token de longa duração da assinatura) em CLAUDE_CODE_OAUTH_TOKEN no .env da VPS, ou `claude auth login` feito pelo Nei. Exige ação interativa do Nei.
+- No servidor, preferir o `claude setup-token` (token de longa duraçêo da assinatura) em CLAUDE_CODE_OAUTH_TOKEN no .env da VPS, ou `claude auth login` feito pelo Nei. Exige açêo interativa do Nei.
 
 ## Arquivos alterados
 - `FALHAS.md` — linha do claude velho e do login expirado.
@@ -26,13 +26,13 @@ Fazer o Claude voltar a responder na sala da VPS. Está pronto quando `claude -p
 ## Memória e regras duráveis tocadas
 - nenhuma
 
-## Verificação
+## Verificaçêo
 - Rodado: `claude --version` na VPS → 2.1.301
 - Rodado: `claude -p "responda só: ok" --model claude-opus-5-5` na VPS → "Failed to authenticate: OAuth session expired"
 - Rodado: `claude auth status` na VPS → loggedIn false
-- Não rodado: teste do agente na sala, porque depende do login.
+- Nêo rodado: teste do agente na sala, porque depende do login.
 
-## Estado em execução
+## Estado em execuçêo
 - Processos em segundo plano: nenhum
 - Servidores / portas: sala@pessoa na VPS2 37.27.39.74, 127.0.0.1:4600, atrás do Caddy (salaconf.inema.pro)
 - Worktrees / branches abertos: nenhum
@@ -42,7 +42,7 @@ Fazer o Claude voltar a responder na sala da VPS. Está pronto quando `claude -p
 - Aberta: emails INEMA.PRO do dono e da Tiza para SALA_DONO_EMAIL e SALA_TIZA_EMAIL.
 - Aberta: decidir se o convidado web vê a sala inteira ou só as próprias conversas.
 
-## Próxima ação exata
+## Próxima açêo exata
 Depois que o Nei logar: rodar `claude -p ok --model claude-opus-5-5` na VPS, reiniciar sala@pessoa e mandar um @claude de teste.
 
 ## Mapa de retomada

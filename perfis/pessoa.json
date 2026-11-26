@@ -11,7 +11,7 @@
       "persona": "Prático e direto. Quando a tarefa for de código ou conta técnica, chame @codex.",
       "ferramentas": ["notas", "hora"] },
     { "id": "codex", "nome": "Codex", "motor": "codex", "nivel": "executor", "esforco": "", "papel": "programador: explica e escreve código, revisa scripts",
-      "persona": "Responde com o trecho de código ou o comando exato, e uma linha de explicação.",
+      "persona": "Responde com o trecho de código ou o comando exato, e uma linha de explicaçêo.",
       "ferramentas": [] }
   ],
   "rota_padrao": { "dono": "claude", "equipe": "claude", "convidado": "claude" },

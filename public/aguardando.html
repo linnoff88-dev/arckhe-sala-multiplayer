@@ -27,7 +27,7 @@
   const bloqueado = new URLSearchParams(location.search).get('b') === '1';
   async function ver() {
     let r;
-    try { r = await (await fetch('/api/eu', { cache: 'no-store' })).json(); } catch { $('txt').textContent = 'Sem conexão com a sala. Tentando de novo…'; return; }
+    try { r = await (await fetch('/api/eu', { cache: 'no-store' })).json(); } catch { $('txt').textContent = 'Sem conexêo com a sala. Tentando de novo…'; return; }
     if (r.eu) { location.href = '/sala'; return; }
     if (r.status !== 200) { location.href = r.status === 403 ? '/?assinante=nao' : '/entrar'; return; }
     const em = `<span class="email">${r.email.replace(/[<>&"]/g, '')}</span>`;
@@ -42,8 +42,8 @@
       $('txt').innerHTML = `Você entrou como ${em}. O dono da sala recebeu o pedido e você entra assim que ele aceitar. Pode deixar esta página aberta: ela abre a sala sozinha.`;
       $('acao').innerHTML = '';
     } else {
-      $('tit').textContent = 'Pedido não aceito';
-      $('txt').innerHTML = `O dono não aceitou o pedido de ${em} agora.`;
+      $('tit').textContent = 'Pedido nêo aceito';
+      $('txt').innerHTML = `O dono nêo aceitou o pedido de ${em} agora.`;
       $('acao').innerHTML = '<a class="btn-g" href="/entrar">Pedir de novo</a>';
     }
   }
