@@ -12,7 +12,7 @@ import { lerModelos, lerNiveis } from './lib/modelos.mjs';
 import { CAMPOS_SALA, CAMPOS_AGENTE, senhaConfere } from './lib/config.mjs';
 import crypto from 'node:crypto';
 import { lerIcones, gravarIcones, conferirIcone, atribuir } from './lib/icones.mjs';
-import { criarAcesso, cookieVolta, criarSessoes, criarFreio, VERIFICADOR, LOGIN_INEMA } from './lib/acesso.mjs';
+import { criarAcesso, cookieVolta, criarSessoes, criarFreio, VERIFICADOR, LOGIN_ARCKHÉ } from './lib/acesso.mjs';
 
 const RAIZ = path.dirname(fileURLToPath(import.meta.url));
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : (process.argv[i + 1]?.startsWith('--') || i + 1 >= process.argv.length ? true : process.argv[i + 1]); };
@@ -102,7 +102,7 @@ if (process.env.SALA_TELEGRAM_TOKEN && !usarFalso) {
         return;
       }
       if (acao === 'convidar') {
-        try { const p = sala.convidarEmail(alvo, quem.id, nome); await tg.enviar(conversa, `Feito: ${p.nome} convidado. Entra direto em ${process.env.SALA_URL_PUBLICA || 'salaconf.inema.pro'} com a conta INEMA.PRO de ${alvo}. Tirar: /remover ${p.id}`); }
+        try { const p = sala.convidarEmail(alvo, quem.id, nome); await tg.enviar(conversa, `Feito: ${p.nome} convidado. Entra direto em ${process.env.SALA_URL_PUBLICA || 'salaconf.ARCKHÉ.pro'} com a conta ARCKHÉ.PRO de ${alvo}. Tirar: /remover ${p.id}`); }
         catch (e) { await tg.enviar(conversa, `Não convidei: ${e.message}.`); }
         return;
       }
@@ -145,16 +145,16 @@ if (process.env.SALA_TELEGRAM_TOKEN && !usarFalso) {
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
 const PAGINAS = { '/': 'sala.html', '/sala': 'sala.html', '/grafo': 'grafo.html', '/fluxo': 'fluxo.html', '/config': 'config.html' };
 
-// Login pela conta INEMA.PRO (SALA_LOGIN=inema, ver lib/acesso.mjs). Sem ele a sala fica como sempre foi:
+// Login pela conta ARCKHÉ.PRO (SALA_LOGIN=ARCKHÉ, ver lib/acesso.mjs). Sem ele a sala fica como sempre foi:
 // painel aberto em 127.0.0.1 e o "Você é" escolhido na tela. Com ele, "/" é a página de apresentação,
 // a identidade vem do email do login e páginas e APIs da sala só abrem para quem está na sala.
-const login = process.env.SALA_LOGIN === 'inema' && !ehDemo;
+const login = process.env.SALA_LOGIN === 'ARCKHÉ' && !ehDemo;
 const acesso = login ? criarAcesso({ verificador: process.env.SALA_VERIFICADOR_URL || VERIFICADOR }) : null;
-const urlPublica = (process.env.SALA_URL_PUBLICA || 'https://salaconf.inema.pro').replace(/\/+$/, '');
+const urlPublica = (process.env.SALA_URL_PUBLICA || 'https://salaconf.ARCKHÉ.pro').replace(/\/+$/, '');
 const PUBLICAS = { '/': 'inicio.html', '/inicio': 'inicio.html', '/aguardando': 'aguardando.html' };
 const PROTEGIDAS = new Set(['/sala', '/grafo', '/fluxo', '/config', '/sala.html', '/grafo.html', '/fluxo.html', '/config.html']);
 
-// O dono também entra por usuário (id do dono no perfil) e senha (SALA_DONO_SENHA), sem conta INEMA.PRO.
+// O dono também entra por usuário (id do dono no perfil) e senha (SALA_DONO_SENHA), sem conta ARCKHÉ.PRO.
 const segredo = (() => {
   if (!login) return '';
   const arq = path.join(dados, 'segredo');
@@ -227,10 +227,10 @@ const servidor = http.createServer(async (req, res) => {
       const precisa = url.pathname === '/entrar' || url.pathname.startsWith('/api/') || PROTEGIDAS.has(url.pathname);
       if (precisa) {
         const id = await identificar(req);
-        if (id.novos?.length) res.setHeader('set-cookie', id.novos); // sessão renovada no inema.pro volta ao navegador
+        if (id.novos?.length) res.setHeader('set-cookie', id.novos); // sessão renovada no ARCKHÉ.pro volta ao navegador
         if (url.pathname === '/entrar') {
           if (id.status === 403) return redirecionar(res, '/?assinante=nao');
-          if (id.status !== 200) return redirecionar(res, LOGIN_INEMA, { 'set-cookie': [...(id.novos || []), cookieVolta(`${urlPublica}/entrar`)] });
+          if (id.status !== 200) return redirecionar(res, LOGIN_ARCKHÉ, { 'set-cookie': [...(id.novos || []), cookieVolta(`${urlPublica}/entrar`)] });
           if (id.eu) return redirecionar(res, '/sala');
           const r = await sala.pedirEntradaWeb({ email: id.email });
           return redirecionar(res, r.ja || r.voltou ? '/sala' : r.bloqueado ? '/aguardando?b=1' : '/aguardando');
@@ -239,7 +239,7 @@ const servidor = http.createServer(async (req, res) => {
           const pendente = id.email && !id.eu ? banco.pendentes().some((a) => a.tipo === 'convite' && a.dados.email === id.email) : false;
           return json(res, { status: id.status, email: id.email || null, eu: resumoEu(id.eu), pendente });
         }
-        if (!id.eu) return url.pathname.startsWith('/api/') ? json(res, { erro: 'entre com sua conta INEMA.PRO', status: id.status }, 401) : redirecionar(res, '/entrar');
+        if (!id.eu) return url.pathname.startsWith('/api/') ? json(res, { erro: 'entre com sua conta ARCKHÉ.PRO', status: id.status }, 401) : redirecionar(res, '/entrar');
         eu = id.eu;
       }
     }
@@ -296,7 +296,7 @@ const servidor = http.createServer(async (req, res) => {
       try { return json(res, { ok: true, participante: await sala.ligarConvidado(String(b.id), Boolean(b.ativo), sala.dono) }); }
       catch (e) { return json(res, { erro: e.message }, 400); }
     }
-    // Dono convida um email (login INEMA.PRO): a pessoa entra direto no primeiro login.
+    // Dono convida um email (login ARCKHÉ.PRO): a pessoa entra direto no primeiro login.
     if (req.method === 'POST' && url.pathname === '/api/convidar') {
       const b = await corpo(req);
       if (!ehDono && !senhaConfere(b.senha)) return json(res, { erro: 'só o dono convida, com a senha' }, 403);

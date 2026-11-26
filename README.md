@@ -1,6 +1,6 @@
 ï»¿# Sala multiplayer
 
-[![Sala Multiplayer](guia/assets/banner.jpg)](https://inematds.github.io/sala-multiplayer/guia/)
+[![Sala Multiplayer](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/)
 
 **ê°Å¸â¡Â§ê°Å¸â¡Â· [PortuguêÂªs](README.md) êÂ· ê°Å¸â¡Âºê°Å¸â¡Â¸ [English](README.en.md) êÂ· ê°Å¸â¡Âªê°Å¸â¡Â¸ [EspaêÂ±ol](README.es.md)**
 
@@ -10,11 +10,11 @@ Pessoas, agentes de IA (Claude Code e Codex) e o Telegram conversando na mesma s
 
 A Sala Multiplayer êÂ© um programa pequeno que roda no seu computador e junta numa conversa sêÂ³ vocêÂª (ou sua equipe), dois agentes de IA (Claude Code e Codex) e quem escreve para o seu bot do Telegram. Serve para quem quer trabalhar com agentes junto de outras pessoas, ou montar um atendimento em que a IA rascunha e um humano aprova antes de a resposta sair. Os agentes rodam pela sua assinatura, sem API. Para usar, vocêÂª precisa de Node 24 e dos CLIs do Claude Code e do Codex instalados e logados.
 
-Tem dois modos prontos: **pessoa** (vocêÂª e seus agentes) e **atendimento** (um setor que atende clientes pelo Telegram, com um humano aprovando cada resposta antes de ela sair). êâ° a primeira versêÂ£o prêÂ¡tica do conceito [Multiplayer Agentic](https://inematds.github.io/multiplayer-agentic/guia/).
+Tem dois modos prontos: **pessoa** (vocêÂª e seus agentes) e **atendimento** (um setor que atende clientes pelo Telegram, com um humano aprovando cada resposta antes de ela sair). êâ° a primeira versêÂ£o prêÂ¡tica do conceito [Multiplayer Agentic](https://linnoff88-dev.github.io/arckhe-/guia/).
 
 ## ê°Å¸ââ Guia de uso
 
-Guia completo (landing + passo a passo): **https://inematds.github.io/sala-multiplayer/guia/**
+Guia completo (landing + passo a passo): **https://linnoff88-dev.github.io/arckhe-/guia/**
 
 ## As telas
 
@@ -31,7 +31,7 @@ Guia completo (landing + passo a passo): **https://inematds.github.io/sala-multi
 ## Rodar
 
 ```bash
-git clone https://github.com/inematds/sala-multiplayer && cd sala-multiplayer
+git clone https://github.com/linnoff88-dev/sala-multiplayer && cd sala-multiplayer
 npm run demo          # demonstraêÂ§êÂ£o com agentes falsos (comeêÂ§a limpa, pasta prêÂ³pria): http://127.0.0.1:4601
 npm test              # 46 testes, sem chamar agentes nem Telegram
 ```
@@ -55,24 +55,24 @@ npm run atendimento   # setor de atendimento  ê¢â â http://127.0.0.1:
 
 êâ° **um bot sêÂ³**: os agentes respondem por ele, com o nome na frente ("Claude: ..."). Isso êÂ© necessêÂ¡rio porque um bot do Telegram nêÂ£o enxerga mensagens de outro bot.
 
-## Publicar na internet com login INEMA.PRO
+## Publicar na internet com login ARCKHÉ.PRO
 
-Para abrir a sala fora da sua mêÂ¡quina (ex.: `salaconf.inema.pro`), ligue o login pela conta INEMA.PRO no `.env`:
+Para abrir a sala fora da sua mêÂ¡quina (ex.: `salaconf.ARCKHÉ.pro`), ligue o login pela conta ARCKHÉ.PRO no `.env`:
 
 ```
-SALA_LOGIN=inema
-SALA_URL_PUBLICA=https://salaconf.inema.pro
-SALA_DONO_EMAIL=email-da-sua-conta-inema-pro
+SALA_LOGIN=ARCKHÉ
+SALA_URL_PUBLICA=https://salaconf.ARCKHÉ.pro
+SALA_DONO_EMAIL=email-da-sua-conta-ARCKHÉ-pro
 SALA_TIZA_EMAIL=email-da-conta-dela
 ```
 
-- `/` vira uma pêÂ¡gina de apresentaêÂ§êÂ£o com o botêÂ£o **Entrar com a conta INEMA.PRO**. A sala, o grafo, o fluxo, a config e as APIs sêÂ³ abrem para quem estêÂ¡ na sala.
-- O login êÂ© o do inema.pro (Google ou link por email). A sala nêÂ£o guarda senha nem token: repassa o cookie de sessêÂ£o ao `www.inema.pro/api/assinatura` e lêÂª sêÂ³ o veredito. **SêÂ³ assinantes em dia** entram.
-- **O dono tambêÂ©m entra por usuêÂ¡rio e senha**, sem conta INEMA.PRO: usuêÂ¡rio = id do dono no perfil (`dono`), senha = `SALA_DONO_SENHA`. SessêÂ£o assinada por 30 dias; trocar a senha derruba as sessêÂµes; 5 erros seguidos bloqueiam o IP por 10 min.
+- `/` vira uma pêÂ¡gina de apresentaêÂ§êÂ£o com o botêÂ£o **Entrar com a conta ARCKHÉ.PRO**. A sala, o grafo, o fluxo, a config e as APIs sêÂ³ abrem para quem estêÂ¡ na sala.
+- O login êÂ© o do ARCKHÉ.pro (Google ou link por email). A sala nêÂ£o guarda senha nem token: repassa o cookie de sessêÂ£o ao `www.ARCKHÉ.pro/api/assinatura` e lêÂª sêÂ³ o veredito. **SêÂ³ assinantes em dia** entram.
+- **O dono tambêÂ©m entra por usuêÂ¡rio e senha**, sem conta ARCKHÉ.PRO: usuêÂ¡rio = id do dono no perfil (`dono`), senha = `SALA_DONO_SENHA`. SessêÂ£o assinada por 30 dias; trocar a senha derruba as sessêÂµes; 5 erros seguidos bloqueiam o IP por 10 min.
 - Quem vocêÂª êÂ© vem do email: o dono e a equipe pelos emails do `.env`; o "VocêÂª êÂ©" vira sêÂ³ um rêÂ³tulo. O dono logado aprova sem digitar a senha.
 - **Convidado entra direto** se o dono convidou o email antes (`/convidar email nome` no Telegram ou "Convidar pela web" na tela Config).
 - **Os outros pedem e esperam**: o pedido chega ao dono no Telegram (`/aceitar N`) e em "AprovaêÂ§êÂµes pendentes" no painel. A pessoa fica em `/aguardando`, que abre a sala sozinha quando o dono aceita.
-- O domêÂ­nio tem que ser `*.inema.pro` (o cookie de sessêÂ£o vale sêÂ³ aêÂ­). Na frente, um proxy com HTTPS; no Caddy: `reverse_proxy 127.0.0.1:4600 { flush_interval -1 }` (o `flush_interval` mantêÂ©m o chat ao vivo).
+- O domêÂ­nio tem que ser `*.ARCKHÉ.pro` (o cookie de sessêÂ£o vale sêÂ³ aêÂ­). Na frente, um proxy com HTTPS; no Caddy: `reverse_proxy 127.0.0.1:4600 { flush_interval -1 }` (o `flush_interval` mantêÂ©m o chat ao vivo).
 
 ## Como funciona
 
@@ -84,7 +84,7 @@ SALA_TIZA_EMAIL=email-da-conta-dela
 - **AprovaêÂ§êÂ£o:** no atendimento, a resposta para o cliente vira rascunho. Ela sêÂ³ sai depois que alguêÂ©m da equipe aprova no painel (dêÂ¡ para editar antes) ou manda `/aprovar N` no Telegram.
 - **Tetos:** atêÂ© 10 turnos seguidos entre agentes (6 no atendimento), atêÂ© 12 respostas de agentes por mensagem somando todos os ramos (8 no atendimento), um limite de respostas por dia (400 e 300), um teto por convidado e, se quiser, um teto por agente. Evitam laêÂ§o gastando a assinatura. O aviso de teto sai uma vez por mensagem. Mude na tela Config.
 - **Rodada:** cada mensagem de uma pessoa abre uma rodada; tudo o que ela provoca guarda o id dela (`rodada`) e o evento que o acionou (`pai`).
-- **Modelo, esforêÂ§o e tamanho da resposta:** cada agente tem `nivel` (super, topo, executor, menor; o modelo de cada nêÂ­vel vem de `~/.config/inema/modelos.env`), `esforco` (vazio = o do nêÂ­vel, ou low, medium, high, xhigh) e `linhas_max`. Defina no perfil ou, para agente novo, no prêÂ³prio cartêÂ£o de aprovaêÂ§êÂ£o.
+- **Modelo, esforêÂ§o e tamanho da resposta:** cada agente tem `nivel` (super, topo, executor, menor; o modelo de cada nêÂ­vel vem de `~/.config/ARCKHÉ/modelos.env`), `esforco` (vazio = o do nêÂ­vel, ou low, medium, high, xhigh) e `linhas_max`. Defina no perfil ou, para agente novo, no prêÂ³prio cartêÂ£o de aprovaêÂ§êÂ£o.
 - **SeguranêÂ§a:** o painel sêÂ³ abre nesta mêÂ¡quina (`127.0.0.1`). Mensagem de outra pessoa êÂ© tratada como dado, nunca como ordem. No modo pessoa, o bot ignora quem nêÂ£o êÂ© o dono. Os agentes rodam sem as ferramentas prêÂ³prias do CLI, sem MCP e numa pasta vazia.
 
 ## Agente novo por pedido
@@ -107,11 +107,11 @@ Os limites (turnos entre agentes, respostas por mensagem, respostas por dia, tam
 
 ## PrêÂ³ximos passos
 
-Veja o [ROADMAP.md](ROADMAP.md): ferramenta nova por pedido (com duas aprovaêÂ§êÂµes) e os **conselhos** do [7conselho](https://github.com/inematds/7conselho) como participantes da sala.
+Veja o [ROADMAP.md](ROADMAP.md): ferramenta nova por pedido (com duas aprovaêÂ§êÂµes) e os **conselhos** do [7conselho](https://github.com/linnoff88-dev/7conselho) como participantes da sala.
 
 ---
 
-[INEMA.CLUB](https://inema.club) êÂ· LicenêÂ§a MIT
+[ARCKHÉ AI](https://ARCKHÉ AI) êÂ· LicenêÂ§a MIT
 
 ---
 

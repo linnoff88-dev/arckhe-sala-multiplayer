@@ -1,4 +1,4 @@
-// Login pela conta INEMA.PRO: verificador falso (nada sai para a internet), motor falso, Telegram desligado.
+// Login pela conta ARCKHÉ.PRO: verificador falso (nada sai para a internet), motor falso, Telegram desligado.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -20,7 +20,7 @@ function veredito(cookie = '') {
   const m = cookie.match(/sb-ref-auth-token=base64-x+-(\w+)/);
   if (!m) return { status: 307, headers: { location: '/entrar' } };
   if (m[1] === 'semassin') return { status: 403, body: { ok: false } };
-  const headers = m[1] === 'renova' ? { 'set-cookie': 'sb-ref-auth-token=novo; Domain=.inema.pro; Path=/' } : {};
+  const headers = m[1] === 'renova' ? { 'set-cookie': 'sb-ref-auth-token=novo; Domain=.ARCKHÉ.pro; Path=/' } : {};
   return { status: 200, headers, body: { ok: true, email: `${m[1]}@x.com` } };
 }
 function buscarFalso(chamadas) {
@@ -36,9 +36,9 @@ test('cookiesSessao pega só os cookies sb- de sessão', () => {
   assert.deepEqual(cookiesSessao(''), []);
 });
 
-test('cookieVolta vale em todo .inema.pro e é Lax (o retorno do Google é navegação entre sites)', () => {
-  const c = cookieVolta('https://salaconf.inema.pro/entrar');
-  assert.match(c, /Domain=\.inema\.pro/); assert.match(c, /SameSite=Lax/); assert.match(c, /Secure/);
+test('cookieVolta vale em todo .ARCKHÉ.pro e é Lax (o retorno do Google é navegação entre sites)', () => {
+  const c = cookieVolta('https://salaconf.ARCKHÉ.pro/entrar');
+  assert.match(c, /Domain=\.ARCKHÉ\.pro/); assert.match(c, /SameSite=Lax/); assert.match(c, /Secure/);
 });
 
 test('acesso: 200 com email, 403 sem assinatura, sem cookie nem consulta; cache e repasse do cookie renovado', async () => {
@@ -53,7 +53,7 @@ test('acesso: 200 com email, 403 sem assinatura, sem cookie nem consulta; cache 
   assert.equal(chamadas.length, 1, 'segunda consulta sai do cache');
   assert.equal((await ac.quem(SB('semassin'))).status, 403);
   const rn = await ac.quem(SB('renova'));
-  assert.deepEqual(rn.novos, ['sb-ref-auth-token=novo; Domain=.inema.pro; Path=/']);
+  assert.deepEqual(rn.novos, ['sb-ref-auth-token=novo; Domain=.ARCKHÉ.pro; Path=/']);
 });
 
 function montarSala() {
@@ -94,7 +94,7 @@ test('web: convidado pelo dono entra direto; recusado não entra; removido pede 
   assert.equal(banco.porEmail('caio@x.com'), undefined);
 });
 
-// ---------- servidor de verdade (processo filho) com SALA_LOGIN=inema e verificador falso ----------
+// ---------- servidor de verdade (processo filho) com SALA_LOGIN=ARCKHÉ e verificador falso ----------
 function ouvir(srv) { return new Promise((ok) => srv.listen(0, '127.0.0.1', () => ok(srv.address().port))); }
 
 test('servidor com login: página pública, /entrar, guarda das APIs e identidade do login', async (t) => {
@@ -104,7 +104,7 @@ test('servidor com login: página pública, /entrar, guarda das APIs e identidad
   const dados = fs.mkdtempSync(path.join(os.tmpdir(), 'sala-login-'));
   const filho = spawn(process.execPath, ['--no-warnings', 'server.mjs', '--perfil', 'pessoa', '--porta', String(porta)], {
     cwd: RAIZ, stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, SALA_LOGIN: 'inema', SALA_VERIFICADOR_URL: `http://127.0.0.1:${pv}/`, SALA_AGENTES: 'falso', SALA_DADOS: dados,
+    env: { ...process.env, SALA_LOGIN: 'ARCKHÉ', SALA_VERIFICADOR_URL: `http://127.0.0.1:${pv}/`, SALA_AGENTES: 'falso', SALA_DADOS: dados,
       SALA_TELEGRAM_TOKEN: '', SALA_DONO_EMAIL: 'dono@x.com', SALA_TIZA_EMAIL: '', SALA_DONO_SENHA: 'senha-teste', SALA_HOST: '127.0.0.1' },
   });
   t.after(() => { filho.kill(); falsoV.close(); });
@@ -113,14 +113,14 @@ test('servidor com login: página pública, /entrar, guarda das APIs e identidad
   const ir = (p, cookie, op = {}) => fetch(base + p, { redirect: 'manual', ...op, headers: { ...(cookie ? { cookie } : {}), ...(op.headers || {}) } });
 
   const ini = await ir('/');
-  assert.equal(ini.status, 200); assert.match(await ini.text(), /Entrar com a conta INEMA\.PRO/);
+  assert.equal(ini.status, 200); assert.match(await ini.text(), /Entrar com a conta ARCKHÉ\.PRO/);
   assert.equal((await ir('/api/estado')).status, 401, 'sem login a sala não abre');
   assert.equal((await ir('/api/stream')).status, 401);
   assert.equal((await ir('/sala')).headers.get('location'), '/entrar');
 
   const sem = await ir('/entrar');
-  assert.equal(sem.headers.get('location'), 'https://www.inema.pro/entrar');
-  assert.match(sem.headers.get('set-cookie'), /inema_volta=.*salaconf\.inema\.pro%2Fentrar.*Domain=\.inema\.pro/);
+  assert.equal(sem.headers.get('location'), 'https://www.ARCKHÉ.pro/entrar');
+  assert.match(sem.headers.get('set-cookie'), /ARCKHÉ_volta=.*salaconf\.ARCKHÉ\.pro%2Fentrar.*Domain=\.ARCKHÉ\.pro/);
   assert.equal((await ir('/entrar', SB('semassin'))).headers.get('location'), '/?assinante=nao');
 
   assert.equal((await ir('/entrar', SB('dono'))).headers.get('location'), '/sala');
@@ -149,8 +149,8 @@ test('servidor com login: página pública, /entrar, guarda das APIs e identidad
   const cv = await ir('/api/convidar', SB('ana'), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: 'z@x.com' }) });
   assert.equal(cv.status, 403);
 
-  // Sessão renovada no inema.pro volta ao navegador.
-  // Dono por usuário e senha (sem conta INEMA.PRO).
+  // Sessão renovada no ARCKHÉ.pro volta ao navegador.
+  // Dono por usuário e senha (sem conta ARCKHÉ.PRO).
   const form = (u, p) => ir('/login', null, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: `usuario=${u}&senha=${p}` });
   assert.equal((await form('dono', 'errada')).headers.get('location'), '/?erro=senha#dono');
   assert.equal((await form('tiza', 'senha-teste')).headers.get('location'), '/?erro=senha#dono', 'só o usuário do dono');

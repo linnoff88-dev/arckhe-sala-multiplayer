@@ -1,6 +1,6 @@
 # Sala multiplayer
 
-[![Sala Multiplayer](guia/assets/banner-es.jpg)](https://inematds.github.io/sala-multiplayer/guia/es/)
+[![Sala Multiplayer](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,11 +10,11 @@ Personas, agentes de IA (Claude Code y Codex) y Telegram conversando en la misma
 
 Sala Multiplayer es un programa pequeño que corre en tu computadora y reúne en una sola conversación a ti (o a tu equipo), dos agentes de IA (Claude Code y Codex) y a quien escribe a tu bot de Telegram. Sirve para quien quiere trabajar con agentes junto con otras personas, o armar una atención al cliente en la que la IA redacta un borrador y un humano lo aprueba antes de que la respuesta salga. Los agentes corren con tu suscripción, sin API. Para usarla necesitas Node 24 y los CLI de Claude Code y de Codex instalados y con sesión iniciada.
 
-Tiene dos modos listos: **pessoa** (personal: tú y tus agentes) y **atendimento** (atención al cliente: un área que atiende clientes por Telegram, con un humano aprobando cada respuesta antes de que salga). Es la primera versión práctica del concepto [Multiplayer Agentic](https://inematds.github.io/multiplayer-agentic/guia/).
+Tiene dos modos listos: **pessoa** (personal: tú y tus agentes) y **atendimento** (atención al cliente: un área que atiende clientes por Telegram, con un humano aprobando cada respuesta antes de que salga). Es la primera versión práctica del concepto [Multiplayer Agentic](https://linnoff88-dev.github.io/arckhe-/guia/).
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://inematds.github.io/sala-multiplayer/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
 
 ## Las pantallas
 
@@ -31,7 +31,7 @@ Guía completa (landing + paso a paso): **https://inematds.github.io/sala-multip
 ## Ejecutar
 
 ```bash
-git clone https://github.com/inematds/sala-multiplayer && cd sala-multiplayer
+git clone https://github.com/linnoff88-dev/sala-multiplayer && cd sala-multiplayer
 npm run demo          # demostración con agentes falsos (empieza limpia, carpeta propia): http://127.0.0.1:4601
 npm test              # 46 pruebas, sin llamar a agentes ni a Telegram
 ```
@@ -65,7 +65,7 @@ Es **un solo bot**: los agentes responden por él, con su nombre al frente ("Cla
 - **Aprobación:** en atendimento, la respuesta para el cliente queda como borrador. Solo sale cuando alguien del equipo la aprueba en el panel (puede editarla antes) o envía `/aprovar N` por Telegram.
 - **Topes:** hasta 10 turnos seguidos entre agentes (6 en atendimento), hasta 12 respuestas de agentes por mensaje sumando todas las ramas (8 en atendimento), un límite de respuestas por día (400 y 300), un tope por invitado y, si quieres, un tope por agente. Evitan bucles que gasten la suscripción. El aviso de tope sale una vez por mensaje. Cámbialos en la pantalla Config.
 - **Ronda:** cada mensaje de una persona abre una ronda; todo lo que provoca guarda su id (`rodada`) y el evento que lo disparó (`pai`).
-- **Modelo, esfuerzo y largo de la respuesta:** cada agente tiene `nivel` (super, topo, executor, menor; el modelo de cada nivel sale de `~/.config/inema/modelos.env`), `esforco` (vacío = el del nivel, o low, medium, high, xhigh) y `linhas_max`. Defínelos en el perfil o, para un agente nuevo, en la misma tarjeta de aprobación.
+- **Modelo, esfuerzo y largo de la respuesta:** cada agente tiene `nivel` (super, topo, executor, menor; el modelo de cada nivel sale de `~/.config/ARCKHÉ/modelos.env`), `esforco` (vacío = el del nivel, o low, medium, high, xhigh) y `linhas_max`. Defínelos en el perfil o, para un agente nuevo, en la misma tarjeta de aprobación.
 - **Seguridad:** el panel solo abre en esta máquina (`127.0.0.1`). El mensaje de otra persona se trata como dato, nunca como orden. En el modo pessoa, el bot ignora a quien no es el dueño. Los agentes corren sin las herramientas propias del CLI, sin MCP y en una carpeta vacía.
 
 ## Agente nuevo a pedido
@@ -88,8 +88,8 @@ Los límites (turnos entre agentes, respuestas por mensaje, respuestas por día,
 
 ## Próximos pasos
 
-Mira el [ROADMAP.md](ROADMAP.md) (en portugués): herramienta nueva a pedido (con dos aprobaciones) y los **consejos** de [7conselho](https://github.com/inematds/7conselho) como participantes de la sala.
+Mira el [ROADMAP.md](ROADMAP.md) (en portugués): herramienta nueva a pedido (con dos aprobaciones) y los **consejos** de [7conselho](https://github.com/linnoff88-dev/7conselho) como participantes de la sala.
 
 ---
 
-[INEMA.CLUB](https://inema.club) · Licencia MIT
+[ARCKHÉ AI](https://ARCKHÉ AI) · Licencia MIT

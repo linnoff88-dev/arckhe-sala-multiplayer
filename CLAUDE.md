@@ -1,6 +1,6 @@
 # CLAUDE.md — sala-multiplayer
 
-Sala onde pessoas, agentes de IA (Claude Code e Codex, sempre pela assinatura, nunca API) e o Telegram conversam, com painel ao vivo (Sala, Grafo, Fluxo). Repo `inematds/sala-multiplayer`, autor `inematds <inematds@gmail.com>`. Conceito por trás: `~/projetos/multiplayer-agentic`.
+Sala onde pessoas, agentes de IA (Claude Code e Codex, sempre pela assinatura, nunca API) e o Telegram conversam, com painel ao vivo (Sala, Grafo, Fluxo). Repo `linnoff88-dev/sala-multiplayer`, autor `linnoff88-dev <linnoff88-dev@gmail.com>`. Conceito por trás: `~/projetos/multiplayer-agentic`.
 
 - Zero dependências: Node 24 (`node:sqlite`, `fetch`, SSE). Nêo adicionar pacote sem motivo forte.
 - Perfis em `perfis/*.json` (pessoa, atendimento). Mudança de comportamento por perfil vai no JSON, nêo em `if` no código.

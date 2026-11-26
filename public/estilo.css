@@ -1,4 +1,4 @@
-/* Tokens da linha "guia dark âmbar" do kit inema-design (DESIGN.md §2). Claro em body.light. */
+/* Tokens da linha "guia dark âmbar" do kit ARCKHÉ-design (DESIGN.md §2). Claro em body.light. */
 :root{
   --bg:#0c0c10;--bg2:#14141b;--card:#16161e;--line:#272730;--txt:#e9e9ee;--mut:#9a9aa6;
   --amb:#FACC15;--amb-txt:#1a1206;--sky:#38bdf8;
@@ -27,7 +27,7 @@ svg.ic{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .nav .links{display:flex;gap:4px;margin-left:auto}
 .nav .links a{padding:6px 12px;border-radius:10px;text-decoration:none;color:var(--mut);font-size:.92rem}
 .nav .links a.on{background:var(--card);color:var(--txt);border:1px solid var(--line)}
-.nav .inema{color:var(--sky);text-decoration:none;font-weight:700;font-size:.85rem}
+.nav .ARCKHÉ{color:var(--sky);text-decoration:none;font-weight:700;font-size:.85rem}
 .selo{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 .selo.alerta{color:var(--bad);border-color:var(--bad)}
 .tema{background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:5px 9px;cursor:pointer}

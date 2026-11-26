@@ -110,7 +110,7 @@ test('chamado é gravado e numerado', async () => {
 test('protocolo de ferramenta e leitura dos modelos', () => {
   assert.deepEqual(pedidosDeFerramenta('ok\nFERRAMENTA: base | prazo de troca\n'), [{ nome: 'base', entrada: 'prazo de troca' }]);
   const arq = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'mod-')), 'm.env');
-  fs.writeFileSync(arq, 'INEMA_CLAUDE_EXECUTOR=claude-x\nINEMA_CLAUDE_EXECUTOR_EFFORT=low\nINEMA_CODEX_EXECUTOR=gpt-y\n');
+  fs.writeFileSync(arq, 'ARCKHÉ_CLAUDE_EXECUTOR=claude-x\nARCKHÉ_CLAUDE_EXECUTOR_EFFORT=low\nARCKHÉ_CODEX_EXECUTOR=gpt-y\n');
   const m = lerModelos(arq);
   assert.equal(m.claude.modelo, 'claude-x');
   assert.equal(m.claude.esforco, 'low');

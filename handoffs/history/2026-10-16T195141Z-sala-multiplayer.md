@@ -1,7 +1,7 @@
 # Handoff — 2026-10-16 — sala no ar na VPS2; Claude da VPS parou (CLI velho + login expirado)
 
 ## Projeto e escopo
-sala-multiplayer, raiz ~/projetos/sala-multiplayer. A sala roda só na VPS2 (salaconf.inema.pro, serviço sala@pessoa), com login do dono por usuário e senha e login INEMA.PRO (v0.12.5). Agentes só pela assinatura, nunca API.
+sala-multiplayer, raiz ~/projetos/sala-multiplayer. A sala roda só na VPS2 (salaconf.ARCKHÉ.pro, serviço sala@pessoa), com login do dono por usuário e senha e login ARCKHÉ.PRO (v0.12.5). Agentes só pela assinatura, nunca API.
 
 ## Objetivo atual
 Fazer o Claude voltar a responder na sala da VPS. Está pronto quando `claude -p ok --model claude-opus-5-5` responder na VPS e uma mensagem @claude na sala tiver resposta.
@@ -34,12 +34,12 @@ Fazer o Claude voltar a responder na sala da VPS. Está pronto quando `claude -p
 
 ## Estado em execuçêo
 - Processos em segundo plano: nenhum
-- Servidores / portas: sala@pessoa na VPS2 37.27.39.74, 127.0.0.1:4600, atrás do Caddy (salaconf.inema.pro)
+- Servidores / portas: sala@pessoa na VPS2 37.27.39.74, 127.0.0.1:4600, atrás do Caddy (salaconf.ARCKHÉ.pro)
 - Worktrees / branches abertos: nenhum
 
 ## Perguntas abertas e adiados
 - Aberta: o Nei logar o claude na VPS (auth login ou setup-token) e o codex (`codex login --device-auth`).
-- Aberta: emails INEMA.PRO do dono e da Tiza para SALA_DONO_EMAIL e SALA_TIZA_EMAIL.
+- Aberta: emails ARCKHÉ.PRO do dono e da Tiza para SALA_DONO_EMAIL e SALA_TIZA_EMAIL.
 - Aberta: decidir se o convidado web vê a sala inteira ou só as próprias conversas.
 
 ## Próxima açêo exata
@@ -48,7 +48,7 @@ Depois que o Nei logar: rodar `claude -p ok --model claude-opus-5-5` na VPS, rei
 ## Mapa de retomada
 - `FALHAS.md` — falhas recentes
 - `server.mjs` — login e rotas
-- `lib/acesso.mjs` — verificador INEMA.PRO e sessões
+- `lib/acesso.mjs` — verificador ARCKHÉ.PRO e sessões
 
 ## Checagem de compartilhamento
 - Sem segredos, tokens, cookies ou senhas: sim. A senha do dono e os tokens ficam só no .env da VPS.

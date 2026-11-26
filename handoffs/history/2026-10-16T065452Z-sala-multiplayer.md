@@ -1,7 +1,7 @@
 # Handoff — 2026-10-16 — sala-multiplayer v0.5 → v0.7.1: laço entre agentes, convidado pelo Telegram, Fluxo visual e tópicos
 
 ## Projeto e escopo
-Sessêo aberta em ~/projetos/wifi; trabalho real em ~/projetos/sala-multiplayer (repo público inematds/sala-multiplayer, autor inematds). O Nei viu na sala a discussêo sobre painel de tópicos e pediu: corrigir os erros do teste (laço de agentes), Fluxo com alternância Texto/Visual, lista e resumo de tópicos e convidado pelo Telegram sem digitar id. Decisões dele: aprovaçêo nova toda vez, convite sem expirar, teto 30 por convidado, tudo ajustável na tela Config.
+Sessêo aberta em ~/projetos/wifi; trabalho real em ~/projetos/sala-multiplayer (repo público linnoff88-dev/sala-multiplayer, autor linnoff88-dev). O Nei viu na sala a discussêo sobre painel de tópicos e pediu: corrigir os erros do teste (laço de agentes), Fluxo com alternância Texto/Visual, lista e resumo de tópicos e convidado pelo Telegram sem digitar id. Decisões dele: aprovaçêo nova toda vez, convite sem expirar, teto 30 por convidado, tudo ajustável na tela Config.
 
 ## Objetivo atual
 Nenhuma tarefa em andamento: v0.5.0, v0.6.0, v0.7.0 e v0.7.1 publicadas (push) e servidores reiniciados. Falta só o relatório final ao Nei.

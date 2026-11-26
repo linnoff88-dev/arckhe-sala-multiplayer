@@ -1,6 +1,6 @@
 # Sala Multiplayer
 
-[![Sala Multiplayer](guia/assets/banner-en.jpg)](https://inematds.github.io/sala-multiplayer/guia/en/)
+[![Sala Multiplayer](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,11 +10,11 @@ People, AI agents (Claude Code and Codex) and Telegram talking in the same room,
 
 Sala Multiplayer is a small program that runs on your computer and puts you (or your team), two AI agents (Claude Code and Codex) and whoever writes to your Telegram bot into one conversation. It is for people who want to work with agents alongside other people, or to set up a support desk where the AI drafts and a human approves before the reply goes out. The agents run on your subscription, with no API. To use it, you need Node 24 and the Claude Code and Codex CLIs installed and logged in.
 
-It has two ready-made modes: **pessoa** (personal: you and your agents) and **atendimento** (support: a desk that serves customers on Telegram, with a human approving each reply before it goes out). It is the first practical version of the [Multiplayer Agentic](https://inematds.github.io/multiplayer-agentic/guia/) concept.
+It has two ready-made modes: **pessoa** (personal: you and your agents) and **atendimento** (support: a desk that serves customers on Telegram, with a human approving each reply before it goes out). It is the first practical version of the [Multiplayer Agentic](https://linnoff88-dev.github.io/arckhe-/guia/) concept.
 
 ## 📖 User guide
 
-Full guide (landing + step by step): **https://inematds.github.io/sala-multiplayer/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
 
 ## The screens
 
@@ -31,7 +31,7 @@ Full guide (landing + step by step): **https://inematds.github.io/sala-multiplay
 ## Run it
 
 ```bash
-git clone https://github.com/inematds/sala-multiplayer && cd sala-multiplayer
+git clone https://github.com/linnoff88-dev/sala-multiplayer && cd sala-multiplayer
 npm run demo          # demo with fake agents (starts clean, own folder): http://127.0.0.1:4601
 npm test              # 46 tests, no agents or Telegram called
 ```
@@ -65,7 +65,7 @@ It is **a single bot**: the agents reply through it, with their name in front ("
 - **Approval:** in atendimento, the reply to the customer becomes a draft. It only goes out after someone on the team approves it in the dashboard (you can edit it first) or sends `/aprovar N` on Telegram.
 - **Limits:** up to 10 turns in a row between agents (6 in atendimento), up to 12 agent replies per message adding up every branch (8 in atendimento), a daily reply limit (400 and 300), a cap per guest and, optionally, a cap per agent. They prevent loops that burn through your subscription. The limit notice shows once per message. Change them on the Config page.
 - **Round:** each message from a person opens a round; everything it triggers keeps its id (`rodada`) and the event that triggered it (`pai`).
-- **Model, effort and reply length:** each agent has `nivel` (super, topo, executor, menor; each level's model comes from `~/.config/inema/modelos.env`), `esforco` (empty = the level's own, or low, medium, high, xhigh) and `linhas_max`. Set them in the profile or, for a new agent, right on the approval card.
+- **Model, effort and reply length:** each agent has `nivel` (super, topo, executor, menor; each level's model comes from `~/.config/ARCKHÉ/modelos.env`), `esforco` (empty = the level's own, or low, medium, high, xhigh) and `linhas_max`. Set them in the profile or, for a new agent, right on the approval card.
 - **Security:** the dashboard only opens on this machine (`127.0.0.1`). A message from another person is treated as data, never as an order. In pessoa mode, the bot ignores anyone who is not the owner. The agents run without the CLI's own tools, without MCP and in an empty folder.
 
 ## New agent on request
@@ -88,8 +88,8 @@ The limits (turns between agents, replies per message, replies per day, reply le
 
 ## Next steps
 
-See [ROADMAP.md](ROADMAP.md) (in Portuguese): a new tool on request (with two approvals) and the **councils** from [7conselho](https://github.com/inematds/7conselho) as participants in the room.
+See [ROADMAP.md](ROADMAP.md) (in Portuguese): a new tool on request (with two approvals) and the **councils** from [7conselho](https://github.com/linnoff88-dev/7conselho) as participants in the room.
 
 ---
 
-[INEMA.CLUB](https://inema.club) · MIT License
+[ARCKHÉ AI](https://ARCKHÉ AI) · MIT License
