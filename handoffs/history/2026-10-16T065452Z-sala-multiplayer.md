@@ -24,10 +24,10 @@ Nenhuma tarefa em andamento: v0.5.0, v0.6.0, v0.7.0 e v0.7.1 publicadas (push) e
 
 ## Arquivos alterados
 - Nenhum no repo wifi além de `LESSONS.md` (nota "repetido 16/10" na liçêo do pkill; o arquivo já tinha mudanças de outras sessões, nêo commitado).
-- Fora do projeto: ~/projetos/sala-multiplayer/{lib/banco.mjs, lib/sala.mjs, lib/telegram.mjs, lib/config.mjs, lib/propostas.mjs, lib/agentes.mjs, server.mjs, perfis/*.json, public/{sala,fluxo,config}.html, public/rodadas.js, public/comum.js, public/estilo.css, tests/sala.test.mjs, tools/checar.cjs, README*.md, ROADMAP.md, FALHAS.md, docs/sala-1280.png, package.json 0.7.1} — tudo commitado e com push.
+- Fora do projeto: ~/projetos/arckhe-sala-multiplayer/{lib/banco.mjs, lib/sala.mjs, lib/telegram.mjs, lib/config.mjs, lib/propostas.mjs, lib/agentes.mjs, server.mjs, perfis/*.json, public/{sala,fluxo,config}.html, public/rodadas.js, public/comum.js, public/estilo.css, tests/sala.test.mjs, tools/checar.cjs, README*.md, ROADMAP.md, FALHAS.md, docs/sala-1280.png, package.json 0.7.1} — tudo commitado e com push.
 
 ## Memória e regras duráveis tocadas
-- ~/projetos/sala-multiplayer/FALHAS.md — linha 16/10 do laço de 20 respostas.
+- ~/projetos/arckhe-sala-multiplayer/FALHAS.md — linha 16/10 do laço de 20 respostas.
 - ~/projetos/wifi/LESSONS.md — pkill no mesmo comando repetido (sem commit).
 
 ## Verificaçêo
@@ -50,10 +50,10 @@ Nenhuma tarefa em andamento: v0.5.0, v0.6.0, v0.7.0 e v0.7.1 publicadas (push) e
 Entregar o relatório final ao Nei com "Terminei: ...". Ramos: (A) ele aprova #4 e testa tópicos reais; (B) pede o guia v0.7 nos 3 idiomas (commit + push); (C) testa /entrar com alguém pelo Telegram.
 
 ## Mapa de retomada
-- ~/projetos/sala-multiplayer/README.md — telas, convidado, tópicos, tetos.
-- ~/projetos/sala-multiplayer/lib/sala.mjs — tetos, mencoesDiretas/ehEco, convidados, organizar().
-- ~/projetos/sala-multiplayer/public/rodadas.js — agrupamento e resoluçêo usados no Fluxo e nos tópicos.
-- ~/projetos/sala-multiplayer/ROADMAP.md — o que foi feito em v0.5–v0.7 e o que falta.
+- ~/projetos/arckhe-sala-multiplayer/README.md — telas, convidado, tópicos, tetos.
+- ~/projetos/arckhe-sala-multiplayer/lib/sala.mjs — tetos, mencoesDiretas/ehEco, convidados, organizar().
+- ~/projetos/arckhe-sala-multiplayer/public/rodadas.js — agrupamento e resoluçêo usados no Fluxo e nos tópicos.
+- ~/projetos/arckhe-sala-multiplayer/ROADMAP.md — o que foi feito em v0.5–v0.7 e o que falta.
 
 ## Checagem de compartilhamento
 - Sem segredos, tokens, cookies ou dados pessoais: sim (senha do dono e token do bot só pelo nome da variável no .env fora do git).
