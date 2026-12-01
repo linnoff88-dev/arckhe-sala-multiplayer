@@ -1,6 +1,6 @@
 # Sala multiplayer
 
-[![Sala Multiplayer](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/es/)
+[![Sala Multiplayer](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,11 +10,11 @@ Personas, agentes de IA (Claude Code y Codex) y Telegram conversando en la misma
 
 Sala Multiplayer es un programa pequeño que corre en tu computadora y reúne en una sola conversación a ti (o a tu equipo), dos agentes de IA (Claude Code y Codex) y a quien escribe a tu bot de Telegram. Sirve para quien quiere trabajar con agentes junto con otras personas, o armar una atención al cliente en la que la IA redacta un borrador y un humano lo aprueba antes de que la respuesta salga. Los agentes corren con tu suscripción, sin API. Para usarla necesitas Node 24 y los CLI de Claude Code y de Codex instalados y con sesión iniciada.
 
-Tiene dos modos listos: **pessoa** (personal: tú y tus agentes) y **atendimento** (atención al cliente: un área que atiende clientes por Telegram, con un humano aprobando cada respuesta antes de que salga). Es la primera versión práctica del concepto [Multiplayer Agentic](https://linnoff88-dev.github.io/arckhe-/guia/).
+Tiene dos modos listos: **pessoa** (personal: tú y tus agentes) y **atendimento** (atención al cliente: un área que atiende clientes por Telegram, con un humano aprobando cada respuesta antes de que salga). Es la primera versión práctica del concepto [Multiplayer Agentic](https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/).
 
 ## 📖 Guía de uso
 
-Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-/guia/es/**
+Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/es/**
 
 ## Las pantallas
 
@@ -31,7 +31,7 @@ Guía completa (landing + paso a paso): **https://linnoff88-dev.github.io/arckhe
 ## Ejecutar
 
 ```bash
-git clone https://github.com/linnoff88-dev/sala-multiplayer && cd sala-multiplayer
+git clone https://github.com/linnoff88-dev/arckhe-sala-multiplayer && cd sala-multiplayer
 npm run demo          # demostración con agentes falsos (empieza limpia, carpeta propia): http://127.0.0.1:4601
 npm test              # 46 pruebas, sin llamar a agentes ni a Telegram
 ```

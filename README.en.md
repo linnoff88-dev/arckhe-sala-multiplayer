@@ -1,6 +1,6 @@
 # Sala Multiplayer
 
-[![Sala Multiplayer](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-/guia/en/)
+[![Sala Multiplayer](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -10,11 +10,11 @@ People, AI agents (Claude Code and Codex) and Telegram talking in the same room,
 
 Sala Multiplayer is a small program that runs on your computer and puts you (or your team), two AI agents (Claude Code and Codex) and whoever writes to your Telegram bot into one conversation. It is for people who want to work with agents alongside other people, or to set up a support desk where the AI drafts and a human approves before the reply goes out. The agents run on your subscription, with no API. To use it, you need Node 24 and the Claude Code and Codex CLIs installed and logged in.
 
-It has two ready-made modes: **pessoa** (personal: you and your agents) and **atendimento** (support: a desk that serves customers on Telegram, with a human approving each reply before it goes out). It is the first practical version of the [Multiplayer Agentic](https://linnoff88-dev.github.io/arckhe-/guia/) concept.
+It has two ready-made modes: **pessoa** (personal: you and your agents) and **atendimento** (support: a desk that serves customers on Telegram, with a human approving each reply before it goes out). It is the first practical version of the [Multiplayer Agentic](https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/) concept.
 
 ## 📖 User guide
 
-Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-/guia/en/**
+Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/en/**
 
 ## The screens
 
@@ -31,7 +31,7 @@ Full guide (landing + step by step): **https://linnoff88-dev.github.io/arckhe-/g
 ## Run it
 
 ```bash
-git clone https://github.com/linnoff88-dev/sala-multiplayer && cd sala-multiplayer
+git clone https://github.com/linnoff88-dev/arckhe-sala-multiplayer && cd sala-multiplayer
 npm run demo          # demo with fake agents (starts clean, own folder): http://127.0.0.1:4601
 npm test              # 46 tests, no agents or Telegram called
 ```
