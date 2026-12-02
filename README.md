@@ -55,20 +55,20 @@ npm run atendimento   # setor de atendimento  → http://127.0.0.1:4600
 
 É **um bot só**: os agentes respondem por ele, com o nome na frente ("Claude: ..."). Isso é necessário porque um bot do Telegram não enxerga mensagens de outro bot.
 
-## Publicar na internet com login ARCKHÉ AI.PRO
+## Publicar na internet com login ARCKHÉ AI
 
-Para abrir a sala fora da sua máquina (ex.: `salaconf.https://linnoff88-dev.github.io/arckhe-sala-multiplayer`), ligue o login pela conta ARCKHÉ AI.PRO no `.env`:
+Para abrir a sala fora da sua máquina (ex.: `salaconf.https://linnoff88-dev.github.io/arckhe-sala-multiplayer`), ligue o login pela conta ARCKHÉ AI no `.env`:
 
 ```
 SALA_LOGIN=arckhe
 SALA_URL_PUBLICA=https://salaconf.https://linnoff88-dev.github.io/arckhe-sala-multiplayer
-SALA_DONO_EMAIL=email-da-sua-conta-arckhe-pro
+SALA_DONO_EMAIL=email-da-sua-conta-ARCKHÉ AI
 SALA_TIZA_EMAIL=email-da-conta-dela
 ```
 
-- `/` vira uma página de apresentação com o botão **Entrar com a conta ARCKHÉ AI.PRO**. A sala, o grafo, o fluxo, a config e as APIs só abrem para quem está na sala.
+- `/` vira uma página de apresentação com o botão **Entrar com a conta ARCKHÉ AI**. A sala, o grafo, o fluxo, a config e as APIs só abrem para quem está na sala.
 - O login é o do https://linnoff88-dev.github.io/arckhe-sala-multiplayer (Google ou link por email). A sala não guarda senha nem token: repassa o cookie de sessão ao `www.https://linnoff88-dev.github.io/arckhe-sala-multiplayer/api/assinatura` e lê só o veredito. **Só assinantes em dia** entram.
-- **O dono também entra por usuário e senha**, sem conta ARCKHÉ AI.PRO: usuário = id do dono no perfil (`dono`), senha = `SALA_DONO_SENHA`. Sessão assinada por 30 dias; trocar a senha derruba as sessões; 5 erros seguidos bloqueiam o IP por 10 min.
+- **O dono também entra por usuário e senha**, sem conta ARCKHÉ AI: usuário = id do dono no perfil (`dono`), senha = `SALA_DONO_SENHA`. Sessão assinada por 30 dias; trocar a senha derruba as sessões; 5 erros seguidos bloqueiam o IP por 10 min.
 - Quem você é vem do email: o dono e a equipe pelos emails do `.env`; o "Você é" vira só um rótulo. O dono logado aprova sem digitar a senha.
 - **Convidado entra direto** se o dono convidou o email antes (`/convidar email nome` no Telegram ou "Convidar pela web" na tela Config).
 - **Os outros pedem e esperam**: o pedido chega ao dono no Telegram (`/aceitar N`) e em "Aprovações pendentes" no painel. A pessoa fica em `/aguardando`, que abre a sala sozinha quando o dono aceita.
