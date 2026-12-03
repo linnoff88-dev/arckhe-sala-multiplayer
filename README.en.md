@@ -92,4 +92,4 @@ See [ROADMAP.md](ROADMAP.md) (in Portuguese): a new tool on request (with two ap
 
 ---
 
-[ARCKHÉ AI](https://ARCKHÉ AI) · MIT License
+[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/) · MIT License
