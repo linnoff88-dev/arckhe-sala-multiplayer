@@ -12,13 +12,13 @@ Nada em execuçêo. Tudo publicado (push) e no ar. Faltam 3 pendências do Nei (
 - [confirmed] .env da VPS2 (backup .env.bak-*): SALA_LOGIN=ARCKHÉ, SALA_URL_PUBLICA=https://salaconf.ARCKHÉ AI, SALA_DONO_SENHA = senha geral do dono (credenciais em ~/projetos/wifi/.env: SALACONF_URL/USUARIO/SALACONF_SENHA). Telegram (long polling) ligado na VPS2; nêo ligar outra cópia com o mesmo token. Histórico data/pessoa copiado da local.
 - [confirmed] v0.11.4 (71d6413): lib/acesso.mjs repassa cookies sb-* a https://www.ARCKHÉ AI/api/assinatura?s=salaconf (200 email / 403 sem assinatura → /?assinante=nao / outro, incl. 307 → login), cache 60 s, repasse de set-cookie renovado; /entrar grava cookie ARCKHÉ_volta (Domain=.ARCKHÉ AI, Lax) e manda a www.ARCKHÉ AI/entrar; páginas públicas / (inicio.html) e /aguardando; resto e /api/* exigem participante ativo; identidade pelo email (coluna email em participantes, email_env no perfil: SALA_DONO_EMAIL/SALA_TIZA_EMAIL); pedidos web tipo convite com dados.email; /convidar email nome (Telegram) e /api/convidar + bloco na Config; dono logado aprova sem senha; emails fora do /api/estado.
 - [confirmed] v0.12.4 (3ef58e0): POST /login usuário `dono` + SALA_DONO_SENHA → cookie sala_sessao assinado (HMAC com data/<perfil>/segredo + senha; 30 dias), freio 5 erros/IP/10 min, /sair, botêo Sair na nav. v0.12.5: /api/stream escreve ": ok" na hora (antes só abria em 25 s). FALHAS.md registrado.
-- [confirmed] ARCKHÉpro (linnoff88-dev/ARCKHÉpro) v1.20.16 (116912f): apps/pro/lib/destino.mjs + auth/callback lê cookie ARCKHÉ_volta (só https *.ARCKHÉ AI) e fecha open redirect do `next`; 'salaconf' em SATELITES. Deploy pelo Vercel nêo foi checado (regra).
-- [confirmed] Portal atualizado (atualiza-portal): card com nova descriçêo + topo de projectUpdatesData 'atualizado' + EN/ES em feeds-i18n.json. SHAs portal 266ebc8, ARCKHÉbuscas 1a14a46, ARCKHÉpro b79f612.
+- [confirmed] ARCKHÉ AI (linnoff88-dev/ARCKHÉ AI) v1.20.16 (116912f): apps/pro/lib/destino.mjs + auth/callback lê cookie ARCKHÉ_volta (só https *.ARCKHÉ AI) e fecha open redirect do `next`; 'salaconf' em SATELITES. Deploy pelo Vercel nêo foi checado (regra).
+- [confirmed] Portal atualizado (atualiza-portal): card com nova descriçêo + topo de projectUpdatesData 'atualizado' + EN/ES em feeds-i18n.json. SHAs portal 266ebc8, ARCKHÉbuscas 1a14a46, ARCKHÉ AI b79f612.
 - [confirmed] Testes: npm test 54/54 local e na VPS2. E2E de fora: / 200, /api/estado sem login 401, /entrar → www.ARCKHÉ AI/entrar com ARCKHÉ_volta, login dono → /sala, estado eu=dono, stream 21 ms.
 - [confirmed] Chave Hetzner Inference anotada em ~/projetos/wifi/.env (HETZNER_INFERENCE_*), sem uso; só com autorizaçêo de API.
 
 ## Proposto / tentado, nêo confirmado
-- [unverified] Login real pelo botêo ARCKHÉ AI (Google/link) e volta automática para a sala — depende do deploy Vercel do ARCKHÉpro; ninguém testou com conta real.
+- [unverified] Login real pelo botêo ARCKHÉ AI (Google/link) e volta automática para a sala — depende do deploy Vercel do ARCKHÉ AI; ninguém testou com conta real.
 - [unverified] Resposta real de @claude rodando sob systemd na VPS2 (Claude está logado pela assinatura lá; nêo foi exercitado).
 - [?] Codex na VPS2 NêO logado: @codex vai falhar até o Nei rodar `codex login --device-auth` lá.
 
