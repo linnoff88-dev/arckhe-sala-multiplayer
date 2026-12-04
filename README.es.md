@@ -1,6 +1,6 @@
 # Sala multiplayer
 
-[![Sala Multiplayer](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/es/)
+[![Sala Multiplayer](https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/)](https://linnoff88-dev.github.io/arckhe-sala-multiplayer/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -88,7 +88,7 @@ Los límites (turnos entre agentes, respuestas por mensaje, respuestas por día,
 
 ## Próximos pasos
 
-Mira el [ROADMAP.md](ROADMAP.md) (en portugués): herramienta nueva a pedido (con dos aprobaciones) y los **consejos** de [7conselho](https://github.com/linnoff88-dev/7conselho) como participantes de la sala.
+Mira el [ROADMAP.md](ROADMAP.md) (en portugués): herramienta nueva a pedido (con dos aprobaciones) y los **consejos** de [7conselho](https://github.com/linnoff88-dev/arckhe-7conselho) como participantes de la sala.
 
 ---
 

@@ -6,7 +6,7 @@
 <title>Sala multiplayer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/">
 <style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
@@ -80,7 +80,7 @@
   </section>
   <aside class="topicos" id="topicos" aria-label="tópicos"></aside>
   <aside class="grafo-lado" aria-label="grafo ao vivo">
-    <div class="gl-cab"><h3>Grafo ao vivo</h3><a href="/grafo">abrir grande</a></div>
+    <div class="gl-cab"><h3>Grafo ao vivo</h3><a href="/">abrir grande</a></div>
     <svg id="mini-grafo" role="img" aria-label="quem conversa com quem"></svg>
     <div class="legenda-mini" id="legenda-mini"></div>
   </aside>
@@ -88,7 +88,7 @@
 <script type="module">
 import { S, iniciar, nav, icone, esc, hora, part, classe, nomeConversa, postar, ROTULO } from '/comum.js';
 import { rodadas, resolucao } from '/rodadas.js';
-import { criarGrafo } from '/grafo-vivo.js';
+import { criarGrafo } from '/-vivo.js';
 
 let aba = 'todos', sel = new URLSearchParams(location.search).get('p'), conversa = 'todas';
 let selTop = Number(new URLSearchParams(location.search).get('t')) || null;

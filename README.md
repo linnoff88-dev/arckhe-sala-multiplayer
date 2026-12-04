@@ -107,7 +107,7 @@ Os limites (turnos entre agentes, respostas por mensagem, respostas por dia, tam
 
 ## Próximos passos
 
-Veja o [ROADMAP.md](ROADMAP.md): ferramenta nova por pedido (com duas aprovações) e os **conselhos** do [7conselho](https://github.com/linnoff88-dev/7conselho) como participantes da sala.
+Veja o [ROADMAP.md](ROADMAP.md): ferramenta nova por pedido (com duas aprovações) e os **conselhos** do [7conselho](https://github.com/linnoff88-dev/arckhe-7conselho) como participantes da sala.
 
 ---
 

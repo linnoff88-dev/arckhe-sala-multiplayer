@@ -6,7 +6,7 @@
 <title>Sala multiplayer · Fluxo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/">
 <style>
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
@@ -94,7 +94,7 @@ $('todas').onclick = () => {
 };
 $('pausa').onclick = (e) => { pausado = !pausado; e.target.textContent = pausado ? 'Continuar' : 'Pausar'; if (!pausado) desenhar(); };
 document.querySelectorAll('.modo .tab').forEach((b) => b.onclick = () => trocar(b.dataset.modo));
-if (soRodadas) { $('filtro').hidden = false; $('filtro').innerHTML = `Mostrando ${soRodadas.size} rodada(s) de um tópico <a href="/fluxo">ver tudo</a>`; }
+if (soRodadas) { $('filtro').hidden = false; $('filtro').innerHTML = `Mostrando ${soRodadas.size} rodada(s) de um tópico <a href="/">ver tudo</a>`; }
 
 function trocar(m) {
   modo = ['visual', 'grafo'].includes(m) ? m : 'texto';
@@ -230,7 +230,7 @@ function grafoTopico(r) {
   return `<div class="gr-top"><h4>Tópico inteiro · ${esc(t.titulo)}</h4>
     <p class="mut">${rs.length} rodada${rs.length === 1 ? '' : 's'} · ${evs.length} mensagens${fora ? ` · ${fora} rodada${fora === 1 ? '' : 's'} antiga${fora === 1 ? '' : 's'} fora da lista carregada` : ''}. Cada seta mostra quantas mensagens passaram por ela.</p>
     ${grafo(evs, colunas(evs), true)}
-    ${soRodadas ? '' : `<a class="mut" href="/fluxo?v=grafo&rodadas=${t.rodadas.join(',')}">ver só as rodadas deste tópico</a>`}</div>`;
+    ${soRodadas ? '' : `<a class="mut" href="/?v=grafo&rodadas=${t.rodadas.join(',')}">ver só as rodadas deste tópico</a>`}</div>`;
 }
 function bloco(r) {
   const evs = r.eventos.filter((e) => e.tipo !== 'aprovacao');

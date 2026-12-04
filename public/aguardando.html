@@ -6,7 +6,7 @@
 <title>Aguardando o dono · Sala multiplayer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/estilo.css">
+<link rel="stylesheet" href="/">
 <style>
   body{display:grid;place-items:center;min-height:100%;padding:16px}
   .esp{max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
@@ -57,8 +57,8 @@
   async function ver() {
     let r;
     try { r = await (await fetch('/api/eu', { cache: 'no-store' })).json(); } catch { $('txt').textContent = 'Sem conexêo com a sala. Tentando de novo…'; return; }
-    if (r.eu) { location.href = '/sala'; return; }
-    if (r.status !== 200) { location.href = r.status === 403 ? '/?assinante=nao' : '/entrar'; return; }
+    if (r.eu) { location.href = '/'; return; }
+    if (r.status !== 200) { location.href = r.status === 403 ? '/?assinante=nao' : '/'; return; }
     const em = `<span class="email">${r.email.replace(/[<>&"]/g, '')}</span>`;
     if (bloqueado) {
       $('tit').textContent = 'Acesso desligado';
@@ -73,7 +73,7 @@
     } else {
       $('tit').textContent = 'Pedido nêo aceito';
       $('txt').innerHTML = `O dono nêo aceitou o pedido de ${em} agora.`;
-      $('acao').innerHTML = '<a class="btn-g" href="/entrar">Pedir de novo</a>';
+      $('acao').innerHTML = '<a class="btn-g" href="/">Pedir de novo</a>';
     }
   }
   try { if (localStorage.getItem('sala-tema') === 'light') document.body.classList.add('light'); } catch {}
