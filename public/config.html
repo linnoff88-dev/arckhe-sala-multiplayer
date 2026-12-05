@@ -1,69 +1,40 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sala multiplayer · Configuraçêo</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body>
-<main class="cfg">
-  <h2>Configuraçêo da sala</h2>
-  <p class="aviso">Só o dono muda estes limites: aqui, com a senha do dono (<code>SALA_DONO_SENHA</code> no <code>.env</code>), ou no Telegram com <code>/config</code>. Quem nêo é o dono pede no chat ("aumenta o teto para 20"): o agente monta a proposta e o dono aprova.</p>
-  <form id="f">
-    <section class="bloco"><h3>Sala</h3><div id="sala" class="campos"></div></section>
-    <section class="bloco"><h3>Agentes</h3><div id="agentes"></div></section>
-    <section class="bloco"><h3>Convidados do Telegram</h3>
-      <p class="mut">A pessoa manda <code>/entrar</code> ao bot e você aceita aqui (Aprovações pendentes na Sala) ou no Telegram com <code>/aceitar N</code>. Desligar aqui ou com <code>/remover nome</code>; ela mesma sai com <code>/sair</code>. Usa a senha do dono abaixo.</p>
-      <div id="convidados"></div></section>
-    <section class="bloco" id="bloco-convidar" hidden><h3>Convidar pela web</h3>
-      <p class="mut">Quem você convida aqui entra direto em <code>salaconf.ARCKHÉ AI</code> com a conta ARCKHÉ AI desse email, sem pedido. Quem nêo foi convidado entra, faz o pedido e espera você aceitar. No Telegram: <code>/convidar email nome</code>.</p>
-      <div class="campos"><label>Email <input id="conv-email" type="email" autocomplete="off"></label><label>Nome <input id="conv-nome" autocomplete="off"></label>
-      <button class="btn" type="button" id="conv-btn">Convidar</button></div></section>
-    <section class="bloco salvar">
-      <label id="rot-senha">Senha do dono <input id="senha" type="password" autocomplete="current-password"></label>
-      <button class="btn pri" type="submit">Salvar mudanças</button>
-      <span id="msg" role="status"></span>
-    </section>
-  </form>
-</main>
-<script type="module">
-import { S, iniciar, nav, esc } from '/comum.js';
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"> <title>Sala multiplayer · Configuração</title> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&family=JetBrains+Mono&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="/"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <main class="cfg"> <h2>Configuração da sala</h2> <p class="aviso">Só o dono muda estes limites: aqui, com a senha do dono (<code>SALA_DONO_SENHA</code> no <code>.env</code>), ou no Telegram com <code>/config</code>. Quem não é o dono pede no chat ("aumenta o teto para 20"): o agente monta a proposta e o dono aprova.</p> <form id="f"> <section class="bloco"><h3>Sala</h3><div id="sala" class="campos"></div></section> <section class="bloco"><h3>Agentes</h3><div id="agentes"></div></section> <section class="bloco"><h3>Convidados do Telegram</h3> <p class="mut">A pessoa manda <code>/entrar</code> ao bot e você aceita aqui (Aprovações pendentes na Sala) ou no Telegram com <code>/aceitar N</code>. Desligar aqui ou com <code>/remover nome</code>; ela mesma sai com <code>/sair</code>. Usa a senha do dono abaixo.</p> <div id="convidados"></div></section> <section class="bloco" id="bloco-convidar" hidden><h3>Convidar pela web</h3> <p class="mut">Quem você convida aqui entra direto em <code>salaconf.ARCKHÉ AI</code> com a conta ARCKHÉ AI desse email, sem pedido. Quem não foi convidado entra, faz o pedido e espera você aceitar. No Telegram: <code>/convidar email nome</code>.</p> <div class="campos"><label>Email <input id="conv-email" type="email" autocomplete="off"></label><label>Nome <input id="conv-nome" autocomplete="off"></label> <button class="btn" type="button" id="conv-btn">Convidar</button></div></section> <section class="bloco salvar"> <label id="rot-senha">Senha do dono <input id="senha" type="password" autocomplete="current-password"></label> <button class="btn pri" type="submit">Salvar mudanças</button> <span id="msg" role="status"></span> </section> </form> </main> <script type="module"> import { S, iniciar, nav, esc } from '/comum.js';
 const $ = (id) => document.getElementById(id);
 await iniciar((tipo) => { if (tipo === 'config') carregar(); if (tipo === 'participante') convidados(); });
 nav('config');
 let C;
-// Dono logado pelo ARCKHÉ AI nêo precisa da senha.
+// Dono logado pelo ARCKHÉ AI não precisa da senha.
 if (S.estado.eu?.dono) $('rot-senha').hidden = true;
 if (S.estado.login) $('bloco-convidar').hidden = false;
 $('conv-btn').onclick = async () => {
@@ -71,12 +42,12 @@ $('conv-btn').onclick = async () => {
   $('msg').textContent = r.ok ? `Convidado: ${r.participante.nome}.` : r.erro;
   if (r.ok) { $('conv-email').value = ''; $('conv-nome').value = ''; }
 };
-const NIVEL = { super: 'super (o mais forte)', topo: 'topo', executor: 'executor (padrêo)', menor: 'menor (rápido)' };
+const NIVEL = { super: 'super (o mais forte)', topo: 'topo', executor: 'executor (padrão)', menor: 'menor (rápido)' };
 
 function campo(nome, def, valor, motor) {
-  if (def.tipo === 'inteiro') return `<label>${esc(def.rotulo)} <input data-c="${nome}" type="number" min="${def.min}" max="${def.max}" value="${valor ?? ''}" placeholder="padrêo"></label>`;
+  if (def.tipo === 'inteiro') return `<label>${esc(def.rotulo)} <input data-c="${nome}" type="number" min="${def.min}" max="${def.max}" value="${valor ?? ''}" placeholder="padrão"></label>`;
   const opc = def.opcoes.map((o) => {
-    const txt = nome.endsWith('.nivel') ? `${NIVEL[o]} · ${C.niveis?.[o]?.[motor]?.modelo || 'padrêo do CLI'}` : ({ sim: 'sim', nao: 'nêo' }[o] ?? (o || 'do nível'));
+    const txt = nome.endsWith('.nivel') ? `${NIVEL[o]} · ${C.niveis?.[o]?.[motor]?.modelo || 'padrão do CLI'}` : ({ sim: 'sim', nao: 'não' }[o] ?? (o || 'do nível'));
     return `<option value="${o}" ${o === (valor ?? '') ? 'selected' : ''}>${esc(txt)}</option>`;
   }).join('');
   return `<label>${esc(def.rotulo)} <select data-c="${nome}">${opc}</select></label>`;
@@ -101,7 +72,7 @@ function convidados() {
   $('convidados').querySelectorAll('[data-conv]').forEach((b) => b.onclick = async () => {
     b.disabled = true;
     const r = await (await fetch('/api/convidado', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: b.dataset.conv, ativo: b.dataset.ativo === '1', senha: $('senha').value }) })).json();
-    $('msg').textContent = r.erro ? `Nêo mudou: ${r.erro}` : `${r.participante.nome}: ${r.participante.ativo ? 'na sala' : 'desligado'}.`;
+    $('msg').textContent = r.erro ? `Não mudou: ${r.erro}` : `${r.participante.nome}: ${r.participante.ativo ? 'na sala' : 'desligado'}.`;
     $('msg').className = r.erro ? 'ruim' : 'bom';
     b.disabled = false;
   });
@@ -116,11 +87,49 @@ $('f').onsubmit = async (e) => {
   });
   if (!Object.keys(mudancas).length) { $('msg').textContent = 'Nada mudou.'; return; }
   const r = await (await fetch('/api/config', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ senha: $('senha').value, mudancas }) })).json();
-  $('msg').textContent = r.erro ? `Nêo salvou: ${r.erro}` : `Salvo: ${Object.keys(r.mudou).join(', ')}.`;
+  $('msg').textContent = r.erro ? `Não salvou: ${r.erro}` : `Salvo: ${Object.keys(r.mudou).join(', ')}.`;
   $('msg').className = r.erro ? 'ruim' : 'bom';
   if (!r.erro) carregar();
 };
-await carregar();
-</script>
-</body>
-</html>
+await carregar(); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

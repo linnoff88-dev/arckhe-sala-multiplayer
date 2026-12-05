@@ -1,126 +1,77 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sala multiplayer · ARCKHÉ</title>
-<meta name="description" content="Pessoas e agentes de IA (Claude e Codex) na mesma conversa, com aprovaçêo humana. Entre com sua conta ARCKHÉ AI.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/">
-<style>
-  body{display:block;height:auto;min-height:100%}
-  .ini{max-width:1160px;margin:0 auto;padding:40px 16px 56px}
-  .ini .chip{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
-  .ini h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:18px 0 14px;max-width:18ch}
-  .ini h1 span{color:var(--amb)}
-  .ini .lead{font-size:1.15rem;color:var(--mut);max-width:62ch;margin:0 0 26px}
-  .ini .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .ini .btn-g{display:inline-flex;align-items:center;gap:10px;background:var(--amb);color:var(--amb-txt);font:700 1rem Sora,Inter,sans-serif;padding:13px 22px;border-radius:10px;text-decoration:none}
-  .ini .btn-s{color:var(--txt);text-decoration:none;padding:13px 6px;font-weight:600}
-  .ini .aviso{border:1px solid var(--line);border-left:4px solid var(--amb);background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 24px;max-width:70ch}
-  .ini .aviso a{color:var(--amb);font-weight:700}
-  .ini h2{font-size:1.4rem;margin:52px 0 16px}
-  .grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-  .cart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .cart h3{margin:10px 0 6px;font-size:1.05rem}
-  .cart p{margin:0;color:var(--mut)}
-  .cart svg{width:26px;height:26px;stroke:var(--amb);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:74ch}
-  .passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-  .passos li::before{content:counter(p);flex:none;width:32px;height:32px;border-radius:12px;background:var(--amb);color:var(--amb-txt);font:800 1rem Sora,sans-serif;display:grid;place-items:center}
-  .passos b{display:block}
-  .passos span{color:var(--mut)}
-  .dono{max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
-  .dono summary{cursor:pointer;font:600 1rem Sora,Inter,sans-serif}
-  .dono form{display:grid;gap:10px;margin-top:14px}
-  .dono label{display:grid;gap:4px;color:var(--mut);font-size:.92rem}
-  .dono input{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
-  .dono button{justify-self:start;background:transparent;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:600 .95rem Sora,Inter,sans-serif;cursor:pointer}
-  .dono .erro{color:var(--bad);margin:0}
-  .rod{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--mut);font-size:.92rem;display:flex;gap:16px;flex-wrap:wrap}
-  .rod a{color:var(--sky);text-decoration:none;font-weight:700}
-  .rod a.cod{color:var(--mut);font-weight:400}
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-<main class="ini">
-  <span class="chip">ARCKHÉ AI · sala multiplayer</span>
-  <h1>Pessoas e agentes de IA <span>na mesma conversa.</span></h1>
-  <p class="lead">A sala junta você, a equipe e dois agentes de IA, o Claude e o Codex, num chat só. Os agentes respondem quando você chama. O que for sensível espera uma pessoa aprovar.</p>
-  <div class="aviso" id="sem-assinatura" hidden>Sua conta entrou, mas nêo tem assinatura ARCKHÉ AI ativa. A sala é para assinantes. <a href="https://linnoff88-dev.github.io/arckhe-ai/">Ver a assinatura</a></div>
-  <div class="cta">
-    <a class="btn-g" href="/">Entrar com a conta ARCKHÉ AI</a>
-    <a class="btn-s" href="#como">Como funciona</a>
-  </div>
-  <details class="dono" id="dono">
-    <summary>Entrar com usuário e senha da sala</summary>
-    <form method="post" action="/login">
-      <p class="erro" id="erro" hidden></p>
-      <label>Usuário <input name="usuario" autocomplete="username" required></label>
-      <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label>
-      <button type="submit">Entrar</button>
-    </form>
-  </details>
-
-  <h2 id="como">Como funciona</h2>
-  <div class="grade">
-    <div class="cart"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <h3>Converse e chame um agente</h3><p>Escreva como num grupo. Para pedir algo a um agente, use <b>@claude</b> ou <b>@codex</b>.</p></div>
-    <div class="cart"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-      <h3>Uma pessoa aprova</h3><p>Agente novo, mudança de limite e entrada de convidado só passam com o dono da sala.</p></div>
-    <div class="cart"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg>
-      <h3>Tudo ao vivo</h3><p>Veja quem fala com quem no grafo, as rodadas no fluxo e os assuntos organizados em tópicos.</p></div>
-    <div class="cart"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>
-      <h3>Também pelo Telegram</h3><p>A mesma sala responde no bot do Telegram. O que se fala lá aparece aqui.</p></div>
-  </div>
-
-  <h2>Como entrar</h2>
-  <ol class="passos">
-    <li><div><b>Entre com sua conta ARCKHÉ AI</b><span>A mesma do ARCKHÉ AI. A sala é para assinantes.</span></div></li>
-    <li><div><b>Convidado entra direto</b><span>Se o dono já convidou o seu email, você cai na sala na hora.</span></div></li>
-    <li><div><b>Os outros pedem e esperam</b><span>Seu pedido vai para o dono. Você entra assim que ele aceitar.</span></div></li>
-  </ol>
-
-  <footer class="rod">
-    <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <a class="cod" href="https://github.com/linnoff88-dev/arckhe-sala-multiplayer" target="_blank" rel="noopener">código aberto no GitHub</a>
-  </footer>
-</main>
-<script>
-  try { if (localStorage.getItem('sala-tema') === 'light') document.body.classList.add('light'); } catch {}
+<!doctype html> <html lang="pt-BR"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"> <title>Sala multiplayer · ARCKHÉ</title> <meta name="description" content="Pessoas e agentes de IA (Claude e Codex) na mesma conversa, com aprovação humana. Entre com sua conta ARCKHÉ AI."> <link rel="preconnect" href="https://fonts.googleapis.com"> <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;600&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="/"> <style>body{display:block;height:auto;min-height:100%}.ini{max-width:1160px;margin:0 auto;padding:40px 16px 56px}.ini .chip{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);border:1px solid var(--line);border-radius:999px;padding:5px 12px}.ini h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:18px 0 14px;max-width:18ch}.ini h1 span{color:var(--amb)}.ini .lead{font-size:1.15rem;color:var(--mut);max-width:62ch;margin:0 0 26px}.ini .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.ini .btn-g{display:inline-flex;align-items:center;gap:10px;background:var(--amb);color:var(--amb-txt);font:700 1rem Sora,Inter,sans-serif;padding:13px 22px;border-radius:10px;text-decoration:none}.ini .btn-s{color:var(--txt);text-decoration:none;padding:13px 6px;font-weight:600}.ini .aviso{border:1px solid var(--line);border-left:4px solid var(--amb);background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 24px;max-width:70ch}.ini .aviso a{color:var(--amb);font-weight:700}.ini h2{font-size:1.4rem;margin:52px 0 16px}.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.cart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}.cart h3{margin:10px 0 6px;font-size:1.05rem}.cart p{margin:0;color:var(--mut)}.cart svg{width:26px;height:26px;stroke:var(--amb);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.passos{counter-reset:p;list-style:none;padding:0;margin:0;display:grid;gap:12px;max-width:74ch}.passos li{counter-increment:p;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.passos li::before{content:counter(p);flex:none;width:32px;height:32px;border-radius:12px;background:var(--amb);color:var(--amb-txt);font:800 1rem Sora,sans-serif;display:grid;place-items:center}.passos b{display:block}.passos span{color:var(--mut)}.dono{max-width:520px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}.dono summary{cursor:pointer;font:600 1rem Sora,Inter,sans-serif}.dono form{display:grid;gap:10px;margin-top:14px}.dono label{display:grid;gap:4px;color:var(--mut);font-size:.92rem}.dono input{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}.dono button{justify-self:start;background:0 0;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font:600 .95rem Sora,Inter,sans-serif;cursor:pointer}.dono .erro{color:var(--bad);margin:0}.rod{border-top:1px solid var(--line);margin-top:56px;padding-top:18px;color:var(--mut);font-size:.92rem;display:flex;gap:16px;flex-wrap:wrap}.rod a{color:var(--sky);text-decoration:none;font-weight:700}.rod a.cod{color:var(--mut);font-weight:400}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F7F4EC;--bg2:#EFEAD9;--card:#FFFFFF;--line:#E2DACB;--txt:#23201A;--mut:#6B6459;--amb:#6C67BD;--amb2:#AA85B1;--sky:#697B93}html[data-theme=sepia]{--bg:#F1E9D8;--bg2:#E9DFC8;--card:#FBF6E9;--line:#D9CBAE;--txt:#332A1C;--mut:#7C6A50;--amb:#6C67BD;--amb2:#AA85B1;--sky:#5A6E82}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito]{--read:54ch}html[data-line-width="70"],html[data-line-width=largo]{--read:66ch}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <main class="ini"> <span class="chip">ARCKHÉ AI · sala multiplayer</span> <h1>Pessoas e agentes de IA <span>na mesma conversa.</span></h1> <p class="lead">A sala junta você, a equipe e dois agentes de IA, o Claude e o Codex, num chat só. Os agentes respondem quando você chama. O que for sensível espera uma pessoa aprovar.</p> <div class="aviso" id="sem-assinatura" hidden>Sua conta entrou, mas não tem assinatura ARCKHÉ AI ativa. A sala é para assinantes. <a href="https://linnoff88-dev.github.io/arckhe-ai/">Ver a assinatura</a></div> <div class="cta"> <a class="btn-g" href="/">Entrar com a conta ARCKHÉ AI</a> <a class="btn-s" href="#como">Como funciona</a> </div> <details class="dono" id="dono"> <summary>Entrar com usuário e senha da sala</summary> <form method="post" action="/login"> <p class="erro" id="erro" hidden></p> <label>Usuário <input name="usuario" autocomplete="username" required></label> <label>Senha <input name="senha" type="password" autocomplete="current-password" required></label> <button type="submit">Entrar</button> </form> </details> <h2 id="como">Como funciona</h2> <div class="grade"> <div class="cart"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> <h3>Converse e chame um agente</h3><p>Escreva como num grupo. Para pedir algo a um agente, use <b>@claude</b> ou <b>@codex</b>.</p></div> <div class="cart"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg> <h3>Uma pessoa aprova</h3><p>Agente novo, mudança de limite e entrada de convidado só passam com o dono da sala.</p></div> <div class="cart"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 11l10-5M7 13l10 5"/></svg> <h3>Tudo ao vivo</h3><p>Veja quem fala com quem no grafo, as rodadas no fluxo e os assuntos organizados em tópicos.</p></div> <div class="cart"><svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg> <h3>Também pelo Telegram</h3><p>A mesma sala responde no bot do Telegram. O que se fala lá aparece aqui.</p></div> </div> <h2>Como entrar</h2> <ol class="passos"> <li><div><b>Entre com sua conta ARCKHÉ AI</b><span>A mesma do ARCKHÉ AI. A sala é para assinantes.</span></div></li> <li><div><b>Convidado entra direto</b><span>Se o dono já convidou o seu email, você cai na sala na hora.</span></div></li> <li><div><b>Os outros pedem e esperam</b><span>Seu pedido vai para o dono. Você entra assim que ele aceitar.</span></div></li> </ol> <footer class="rod"> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" rel="noopener">Arckhé</a> <a class="cod" href="https://github.com/linnoff88-dev/arckhe-sala-multiplayer" target="_blank" rel="noopener">código aberto no GitHub</a> </footer> </main> <script> try { if (localStorage.getItem('sala-tema') === 'light') document.body.classList.add('light'); } catch {}
   const q = new URLSearchParams(location.search);
   if (q.get('assinante') === 'nao') document.getElementById('sem-assinatura').hidden = false;
   const erro = { senha: 'Usuário ou senha errados.', muitas: 'Muitas tentativas erradas. Espere 10 minutos.' }[q.get('erro')];
-  if (erro) { const e = document.getElementById('erro'); e.textContent = erro; e.hidden = false; document.getElementById('dono').open = true; }
-</script>
-</body>
-</html>
+  if (erro) { const e = document.getElementById('erro'); e.textContent = erro; e.hidden = false; document.getElementById('dono').open = true; } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

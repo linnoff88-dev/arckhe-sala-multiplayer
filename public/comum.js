@@ -1,94 +1,14 @@
-// Estado compartilhado das três telas: carrega /api/estado e acompanha /api/stream (SSE).
-export const S = { estado: null };
-
-const ICONES = {
-  pessoa: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
-  cliente: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><path d="M19 3l2 2-2 2"/>',
-  agente: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>',
-  ferramenta: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
-  sistema: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
-  telegram: '<path d="M22 3 2 11l7 2 2 7 4-5 5 4z"/><path d="m9 13 6-5"/>',
-};
-export const ROTULO = { pessoa: 'Pessoa', cliente: 'Cliente', agente: 'Agente', ferramenta: 'Ferramenta', sistema: 'Sistema' };
-
-export const icone = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[k] || ''}</svg>`;
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-export const hora = (iso) => new Date(iso).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-
-export function part(id) { return S.estado?.participantes.find((p) => p.id === id) || { id, nome: id, tipo: id === 'sala' ? 'sistema' : 'sistema' }; }
-// Classe visual: cliente é pessoa, mas aparece com cor própria.
-export function classe(p) { return p.tipo === 'pessoa' && p.papel === 'cliente' ? 'cliente' : p.tipo; }
-export function nomeConversa(c) {
-  if (c === 'painel') return 'Painel da equipe';
-  if (c.startsWith('tg:')) {
-    const p = S.estado.participantes.find((x) => x.telegram_id && `tg:${x.telegram_id}` === c);
-    return `Telegram · ${p ? p.nome : c.slice(3)}`;
-  }
-  return c;
-}
-
-export function nav(ativa) {
-  const e = S.estado;
-  const tema = (() => { try { return localStorage.getItem('sala-tema'); } catch { return null; } })();
-  if (tema === 'light') document.body.classList.add('light');
-  const el = document.createElement('nav');
-  el.className = 'nav';
-  el.innerHTML = `
+var h=Object.defineProperty,m=Object.defineProperties;var f=Object.getOwnPropertyDescriptors;var p=Object.getOwnPropertySymbols;var g=Object.prototype.hasOwnProperty,u=Object.prototype.propertyIsEnumerable;var d=(e,a,o)=>a in e?h(e,a,{enumerable:!0,configurable:!0,writable:!0,value:o}):e[a]=o,c=(e,a)=>{for(var o in a||(a={}))g.call(a,o)&&d(e,o,a[o]);if(p)for(var o of p(a))u.call(a,o)&&d(e,o,a[o]);return e},l=(e,a)=>m(e,f(a));export const S={estado:null};const v={pessoa:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',cliente:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/><path d="M19 3l2 2-2 2"/>',agente:'<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9 17h6"/>',ferramenta:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',sistema:'<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',telegram:'<path d="M22 3 2 11l7 2 2 7 4-5 5 4z"/><path d="m9 13 6-5"/>'};export const ROTULO={pessoa:"Pessoa",cliente:"Cliente",agente:"Agente",ferramenta:"Ferramenta",sistema:"Sistema"},icone=(e,a="")=>`<svg class="ic ${a}" viewBox="0 0 24 24" aria-hidden="true">${v[e]||""}</svg>`,esc=e=>String(e!=null?e:"").replace(/[&<>"']/g,a=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[a]),hora=e=>new Date(e).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});export function part(e){var a;return((a=S.estado)==null?void 0:a.participantes.find(o=>o.id===e))||{id:e,nome:e,tipo:"sistema"}}export function classe(e){return e.tipo==="pessoa"&&e.papel==="cliente"?"cliente":e.tipo}export function nomeConversa(e){if(e==="painel")return"Painel da equipe";if(e.startsWith("tg:")){const a=S.estado.participantes.find(o=>o.telegram_id&&`tg:${o.telegram_id}`===e);return`Telegram \xB7 ${a?a.nome:e.slice(3)}`}return e}export function nav(e){const a=S.estado;(()=>{try{return localStorage.getItem("sala-tema")}catch(s){return null}})()==="light"&&document.body.classList.add("light");const t=document.createElement("nav");t.className="nav",t.innerHTML=`
     <a class="logo" href="/">Sala multiplayer</a>
-    <span class="perfil">${esc(e.perfil.nome)}</span>
-    <span class="selo ${e.modo === 'falso' ? 'alerta' : ''}" title="agentes">${e.modo === 'falso' ? 'agentes falsos' : 'agentes reais'}</span>
-    <span class="selo" title="Telegram">${icone('telegram')} ${e.telegram ? 'ligado' : 'desligado'}</span>
+    <span class="perfil">${esc(a.perfil.nome)}</span>
+    <span class="selo ${a.modo==="falso"?"alerta":""}" title="agentes">${a.modo==="falso"?"agentes falsos":"agentes reais"}</span>
+    <span class="selo" title="Telegram">${icone("telegram")} ${a.telegram?"ligado":"desligado"}</span>
     <div class="links">
-      <a href="/sala" class="${ativa === 'sala' ? 'on' : ''}">Sala</a>
-      <a href="/grafo" class="${ativa === 'grafo' ? 'on' : ''}">Grafo</a>
-      <a href="/fluxo" class="${ativa === 'fluxo' ? 'on' : ''}">Fluxo</a>
-      <a href="/config" class="${ativa === 'config' ? 'on' : ''}">Config</a>
+      <a href="/sala" class="${e==="sala"?"on":""}">Sala</a>
+      <a href="/grafo" class="${e==="grafo"?"on":""}">Grafo</a>
+      <a href="/fluxo" class="${e==="fluxo"?"on":""}">Fluxo</a>
+      <a href="/config" class="${e==="config"?"on":""}">Config</a>
     </div>
-    ${e.eu ? `<span class="selo" title="${esc(e.eu.email || '')}">${esc(e.eu.nome)}${e.eu.dono ? ' · dono' : e.eu.papel === 'convidado' ? ' · convidado' : ''}</span> <a class="ARCKHÉ" href="/sair">Sair</a>` : ''}
-    <a class="ARCKHÉ" href="https://ARCKHÉ AI" target="_blank" rel="noopener">ARCKHÉ AI</a>
-    <button class="tema" aria-label="tema claro ou escuro">${document.body.classList.contains('light') ? '☀️' : '🌙'}</button>`;
-  el.querySelector('.tema').onclick = (ev) => {
-    const claro = document.body.classList.toggle('light');
-    ev.currentTarget.textContent = claro ? '☀️' : '🌙';
-    try { localStorage.setItem('sala-tema', claro ? 'light' : 'dark'); } catch { /* sem storage */ }
-  };
-  document.body.prepend(el);
-}
-
-export async function iniciar(aoMudar) {
-  S.estado = await (await fetch('/api/estado')).json();
-  const es = new EventSource('/api/stream');
-  const on = (tipo, f) => es.addEventListener(tipo, (m) => { const d = JSON.parse(m.data); f(d); aoMudar(tipo, d); });
-  on('evento', (d) => {
-    S.estado.eventos.push(d); if (S.estado.eventos.length > 1500) S.estado.eventos.shift();
-    if (d.tipo === 'resposta' && d.meta?.ms) {
-      const c = (S.estado.contas[d.de] ||= { total: 0, hoje: 0, ms: 0 });
-      c.total++; c.hoje++; c.ms += d.meta.ms; c.mediaS = Math.round(c.ms / c.total / 100) / 10;
-    }
-  });
-  on('participante', (d) => {
-    // Novo entra na lista; já existente (convidado ligado/desligado) é atualizado.
-    const i = S.estado.participantes.findIndex((p) => p.id === d.id);
-    if (i < 0) S.estado.participantes.push({ ...d, icone: S.icones?.[d.id] }); else S.estado.participantes[i] = { ...S.estado.participantes[i], ...d, icone: S.icones?.[d.id] || S.estado.participantes[i].icone };
-    // Agente novo aprovado: busca de novo motor, nível e esforço.
-    if (d.tipo === 'agente') fetch('/api/estado').then((r) => r.json()).then((e) => { S.estado.agentes = e.agentes; aoMudar('agentes', e.agentes); }).catch(() => {});
-  });
-  on('aprovacao', (d) => {
-    S.estado.pendentes = S.estado.pendentes.filter((p) => p.id !== d.id);
-    if (d.estado === 'pendente') S.estado.pendentes.push(d);
-  });
-  // O mapa de ícones pode chegar antes do participante novo: guarda e aplica quando ele entrar.
-  on('icones', (d) => { S.icones = d; for (const p of S.estado.participantes) if (d[p.id]) p.icone = d[p.id]; });
-  on('ativos', (d) => { S.estado.ativos = d; });
-  on('config', (d) => { S.estado.config = d; S.estado.perfil.teto_turnos = d.teto_turnos; S.estado.perfil.teto_diario = d.teto_diario; });
-  on('stats', (d) => { S.estado.stats = d; });
-  on('topico', (d) => {
-    S.estado.topicos = [d, ...(S.estado.topicos || []).filter((t) => t.id !== d.id)];
-  });
-  return S.estado;
-}
-
-export async function postar(url, corpo) {
-  const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(corpo) });
-  return r.json();
-}
+    ${a.eu?`<span class="selo" title="${esc(a.eu.email||"")}">${esc(a.eu.nome)}${a.eu.dono?" \xB7 dono":a.eu.papel==="convidado"?" \xB7 convidado":""}</span> <a class="ARCKH\xC9" href="/sair">Sair</a>`:""}
+    <a class="ARCKH\xC9" href="https://ARCKH\xC9 AI" target="_blank" rel="noopener">ARCKH\xC9 AI</a>
+    <button class="tema" aria-label="tema claro ou escuro">${document.body.classList.contains("light")?"\u2600\uFE0F":"\u{1F319}"}</button>`,t.querySelector(".tema").onclick=s=>{const i=document.body.classList.toggle("light");s.currentTarget.textContent=i?"\u2600\uFE0F":"\u{1F319}";try{localStorage.setItem("sala-tema",i?"light":"dark")}catch(r){}},document.body.prepend(t)}export async function iniciar(e){S.estado=await(await fetch("/api/estado")).json();const a=new EventSource("/api/stream"),o=(t,s)=>a.addEventListener(t,i=>{const r=JSON.parse(i.data);s(r),e(t,r)});return o("evento",t=>{var s,i,r;if(S.estado.eventos.push(t),S.estado.eventos.length>1500&&S.estado.eventos.shift(),t.tipo==="resposta"&&((s=t.meta)!=null&&s.ms)){const n=(i=S.estado.contas)[r=t.de]||(i[r]={total:0,hoje:0,ms:0});n.total++,n.hoje++,n.ms+=t.meta.ms,n.mediaS=Math.round(n.ms/n.total/100)/10}}),o("participante",t=>{var i,r;const s=S.estado.participantes.findIndex(n=>n.id===t.id);s<0?S.estado.participantes.push(l(c({},t),{icone:(i=S.icones)==null?void 0:i[t.id]})):S.estado.participantes[s]=l(c(c({},S.estado.participantes[s]),t),{icone:((r=S.icones)==null?void 0:r[t.id])||S.estado.participantes[s].icone}),t.tipo==="agente"&&fetch("/api/estado").then(n=>n.json()).then(n=>{S.estado.agentes=n.agentes,e("agentes",n.agentes)}).catch(()=>{})}),o("aprovacao",t=>{S.estado.pendentes=S.estado.pendentes.filter(s=>s.id!==t.id),t.estado==="pendente"&&S.estado.pendentes.push(t)}),o("icones",t=>{S.icones=t;for(const s of S.estado.participantes)t[s.id]&&(s.icone=t[s.id])}),o("ativos",t=>{S.estado.ativos=t}),o("config",t=>{S.estado.config=t,S.estado.perfil.teto_turnos=t.teto_turnos,S.estado.perfil.teto_diario=t.teto_diario}),o("stats",t=>{S.estado.stats=t}),o("topico",t=>{S.estado.topicos=[t,...(S.estado.topicos||[]).filter(s=>s.id!==t.id)]}),S.estado}export async function postar(e,a){return(await fetch(e,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(a)})).json()}
